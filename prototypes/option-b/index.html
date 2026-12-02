@@ -480,14 +480,19 @@
         var idx = e.target.getAttribute("data-idx");
         var field = e.target.getAttribute("data-field");
         if (idx === null || !field) return;
-        draftItems[Number(idx)][field] = e.target.value;
-        if (field === "deadline" && draftItems[Number(idx)].statusType === "conflict") {
-          draftItems[Number(idx)].badgeText = "Đã được bạn kiểm tra & chỉnh sửa";
-          draftItems[Number(idx)].statusType = "clear";
-        }
-        if (draftItems[Number(idx)].owner && draftItems[Number(idx)].deadline.trim()) {
-          draftItems[Number(idx)].statusType = "clear";
-          draftItems[Number(idx)].badgeText = "Đã được bạn chốt đầy đủ";
+        var item = draftItems[Number(idx)];
+        item[field] = e.target.value;
+        if (field === "deadline" && item.statusType === "conflict") {
+          item.badgeText = "Đã được bạn kiểm tra & chỉnh sửa";
+          item.statusType = "clear";
+        } else if (
+          item.statusType === "ambiguous" &&
+          item.task.trim() &&
+          item.owner &&
+          item.deadline.trim()
+        ) {
+          item.statusType = "clear";
+          item.badgeText = "Đã được bạn chốt đầy đủ";
         }
         updatePendingBadge();
       });
@@ -496,7 +501,17 @@
         var idx = e.target.getAttribute("data-idx");
         var field = e.target.getAttribute("data-field");
         if (idx === null || !field) return;
-        draftItems[Number(idx)][field] = e.target.value;
+        var item = draftItems[Number(idx)];
+        item[field] = e.target.value;
+        if (
+          item.statusType === "ambiguous" &&
+          item.task.trim() &&
+          item.owner &&
+          item.deadline.trim()
+        ) {
+          item.statusType = "clear";
+          item.badgeText = "Đã được bạn chốt đầy đủ";
+        }
         renderWorkspace();
       });
 
