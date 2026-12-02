@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case 6 Micro-prototypes (A / B / C) — 3changlinhngulam</title>
+  <link rel="stylesheet" href="shared/styles.css" />
+  <style>
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .option-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .option-card h3 {
+      margin: 8px 0 6px;
+      font-size: 17px;
+    }
+    .option-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+    .rotation-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 15px;
+      font-size: 13.5px;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span>Case 6 · Chốt & Chia Việc Sau Họp Nhóm</span>
+      <span class="pill pill-neutral">Nhóm 3changlinhngulam</span>
+    </div>
+    <nav class="topbar-nav">
+      <a class="nav-link active" href="index.html">Trang xuất phát chung</a>
+      <a class="nav-link" href="option-a/index.html">Option A</a>
+      <a class="nav-link" href="option-b/index.html">Option B</a>
+      <a class="nav-link" href="option-c/index.html">Option C</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <span class="pill pill-option">Bộ 3 Micro-prototypes đối lập (Chung 70% bối cảnh · Khác 30% cơ chế Người – AI)</span>
+      <h1 class="section-title" style="font-size: 22px; margin-top: 10px;">
+        Không gian thử nghiệm: Chốt đầu việc sau cuộc họp nhóm
+      </h1>
+      <p class="meta-line" id="hub-context"></p>
+
+      <div class="task-callout">
+        <div class="task-callout-title">Nhiệm vụ chung cho cả 3 phương án (Outcome Task):</div>
+        <p id="hub-task"></p>
+      </div>
+
+      <div class="option-grid">
+        <div class="option-card">
+          <div>
+            <span class="pill pill-neutral">Option A · Mức tự trị thấp</span>
+            <h3>Khung chốt chủ động &amp; Gọi AI gợi ý tại chỗ</h3>
+            <p>Người dùng tự nắm quyền ghi nhanh bảng 3 cột (Việc – Người – Hạn); chỉ khi bấm gọi tại dòng nào hệ thống mới trích câu nói gốc từ cuộc họp để chèn vào.</p>
+          </div>
+          <a class="btn btn-primary" style="text-align: center; text-decoration: none;" href="option-a/index.html">Mở Option A →</a>
+        </div>
+
+        <div class="option-card">
+          <div>
+            <span class="pill pill-option">Option B · Mức tự trị vừa</span>
+            <h3>Bảng nháp cộng tác &amp; Khoanh vàng điểm mập mờ</h3>
+            <p>Hệ thống soạn sẵn bảng nháp đầu việc kèm câu gốc và cảnh báo màu vàng ở những mục nói lấp lửng/thiếu hạn, yêu cầu người dùng chốt lại trước khi công bố.</p>
+          </div>
+          <a class="btn btn-primary" style="text-align: center; text-decoration: none;" href="option-b/index.html">Mở Option B →</a>
+        </div>
+
+        <div class="option-card">
+          <div>
+            <span class="pill pill-neutral">Option C · Mức tự trị cao</span>
+            <h3>Tự động giao thẻ việc &amp; Cửa sổ hoàn tác 1 chạm</h3>
+            <p>Họp xong hệ thống tự động chia thẻ việc và đặt lịch nhắc ngay cho từng người, kèm thời gian chờ 15 phút để bất kỳ ai bấm Báo nhầm / Đổi hạn / Hoàn tác.</p>
+          </div>
+          <a class="btn btn-primary" style="text-align: center; text-decoration: none;" href="option-c/index.html">Mở Option C →</a>
+        </div>
+      </div>
+
+      <div class="rotation-box">
+        <strong>Thứ tự trải nghiệm luân phiên (dành cho 3 phiên kiểm thử Chặng 6):</strong>
+        <ul style="margin: 6px 0 0; padding-left: 18px;">
+          <li><strong>Phiên 1 (Hiếu – Tester P1):</strong> Option A → Option B → Option C</li>
+          <li><strong>Phiên 2 (Hoàng – Tester P2):</strong> Option B → Option C → Option A</li>
+          <li><strong>Phiên 3 (Huy – Tester P3):</strong> Option C → Option A → Option B</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="shared/fixture.js"></script>
+  <script>
+    document.getElementById("hub-context").textContent = window.LAB19_SHARED.scenario.contextSummary;
+    document.getElementById("hub-task").textContent = window.LAB19_SHARED.scenario.outcomeTask;
+  </script>
+</body>
+</html>
