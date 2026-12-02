@@ -25,23 +25,23 @@
 
 | Phương án | Cơ chế vận hành & Phân vai Người – AI | Phụ trách dựng | Link Prototype |
 |---|---|---|---|
-| **Option A** | TODO | TODO | TODO |
-| **Option B** | TODO | TODO | TODO |
-| **Option C** | TODO | TODO | TODO |
+| **Option A** | TODO | Đỗ Minh Hiếu (`2A202603402`) | [Mở Option A](https://hoanglv2k9.github.io/K5-Track1-Day19-3changlinhngulam/prototypes/option-a/) *(mã nguồn: [`prototypes/option-a/`](prototypes/option-a/))* |
+| **Option B** | **Co-creation Draft & Ambiguity Warning (Tự trị vừa):** AI phác thảo sẵn bảng nháp đầu việc kèm trích dẫn câu nói gốc, nhưng khoanh vàng dừng lại ở các mục nói lấp lửng/xung đột giờ để người dùng tự rà soát, điền chốt xong mới ghim lên nhóm chat (có chỉnh sửa tại chỗ, bỏ nháp nhập tay & thu hồi Undo). | Lê Văn Hoàng (`2A202603357`) | [Mở Option B](https://hoanglv2k9.github.io/K5-Track1-Day19-3changlinhngulam/prototypes/option-b/) *(mã nguồn: [`prototypes/option-b/`](prototypes/option-b/))* |
+| **Option C** | TODO | Nguyễn Quang Huy (`2A202603768`) | [Mở Option C](https://hoanglv2k9.github.io/K5-Track1-Day19-3changlinhngulam/prototypes/option-c/) *(mã nguồn: [`prototypes/option-c/`](prototypes/option-c/))* |
 
 ---
 
 ## 4. Đóng góp của từng thành viên
 
 ### Đỗ Minh Hiếu – 2A202603402
-- **Option phụ trách dựng:** TODO
+- **Option phụ trách dựng:** Option A (`prototypes/option-a/`)
 - **Đóng góp vào Human–AI Decision Table & Thiết kế chung:** TODO
 - **Kiểm thử thực địa & Hỗ trợ đồng đội:** Điều phối phiên thử trọn bộ A/B/C với Tester P1 ([prototype-feedback-2A202603402.md](prototype-feedback-2A202603402.md)); TODO.
 
 ### Lê Văn Hoàng – 2A202603357
-- **Option phụ trách dựng:** TODO
-- **Đóng góp vào Human–AI Decision Table & Thiết kế chung:** TODO
-- **Kiểm thử thực địa & Hỗ trợ đồng đội:** Khởi tạo cấu trúc repo nhóm; điều phối phiên thử trọn bộ A/B/C với Tester P2 ([prototype-feedback-2A202603357.md](prototype-feedback-2A202603357.md)); TODO.
+- **Option phụ trách dựng:** **Option B – Co-creation Draft & Ambiguity Warning** ([`prototypes/option-b/index.html`](prototypes/option-b/index.html)).
+- **Đóng góp vào Human–AI Decision Table & Thiết kế chung:** Thiết kế cột Option B trong bảng *30% Variables*, viết đối chiếu *Distance Check (Option B vs Option C)* và 4 trụ cột *Expectation, Role & Agency (Act/Ask/Don't Act), Evidence & Uncertainty, Control & Recovery* cho Option B trong [three-option-design-sheet.md](three-option-design-sheet.md).
+- **Kiểm thử thực địa & Hỗ trợ đồng đội:** Khởi tạo cấu trúc repo nhóm, chia task lên GitHub Issues và dựng toàn bộ bộ khung 70% dùng chung ([`prototypes/shared/fixture.js`](prototypes/shared/fixture.js), [`styles.css`](prototypes/shared/styles.css), trang điều hướng [`prototypes/index.html`](prototypes/index.html)) để cả 3 Option dùng chung bối cảnh & dữ liệu mẫu; điều phối phiên thử trọn bộ A/B/C với Tester P2 ([prototype-feedback-2A202603357.md](prototype-feedback-2A202603357.md)).
 
 ### Nguyễn Quang Huy – 2A202603768
 - **Option phụ trách dựng:** TODO
@@ -75,7 +75,7 @@
 
 > Bản đầy đủ xem tại [ai-support-log.md](ai-support-log.md).
 
-- **Lê Văn Hoàng (`2A202603357`):** Dùng Antigravity để tạo khung thư mục & biểu mẫu Markdown chuẩn theo đề bài cho cả nhóm; tự kiểm tra lại cấu trúc 6 mục và không dùng AI sinh dữ liệu kiểm thử giả.
+- **Lê Văn Hoàng (`2A202603357`):** Dùng Antigravity để tạo khung repo nhóm, dữ liệu cuộc họp mẫu & CSS dùng chung (`prototypes/shared/`), viết mã HTML/CSS/JS cho **Micro-prototype Option B** (`prototypes/option-b/`) và nháp cột thiết kế Option B; tự rà soát lại dữ liệu mẫu sát với sự cố Ngày 17 và giữ trống hoàn toàn dữ liệu kiểm thử thực tế.
 - **Đỗ Minh Hiếu (`2A202603402`):** TODO
 - **Nguyễn Quang Huy (`2A202603768`):** TODO
 - **Những điểm AI gợi ý chưa sát / sai sót và nhóm đã tự tay chỉnh sửa:** TODO

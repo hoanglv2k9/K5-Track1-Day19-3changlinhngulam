@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Option B · Co-creation Draft &amp; Ambiguity Warning — 3changlinhngulam</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+  <style>
+    .workspace-layout {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 800px) {
+      .workspace-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    .draft-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .draft-item.ambiguous {
+      border: 2px solid var(--warn-border);
+      background: var(--warn-bg);
+    }
+    .draft-item.conflict {
+      border-left: 4px solid var(--warn-border);
+    }
+    .draft-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .evidence-drawer {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      font-size: 13px;
+      color: #334155;
+      display: none;
+    }
+    .evidence-drawer.open {
+      display: block;
+    }
+    .quick-fix-chip {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 12px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .quick-fix-chip:hover {
+      background: #fde68a;
+    }
+    .validation-msg {
+      background: var(--danger-soft);
+      border: 1px solid #fca5a5;
+      color: var(--danger);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      margin-top: 12px;
+      display: none;
+    }
+    .validation-msg.show {
+      display: block;
+    }
+    .pinned-board {
+      border: 2px solid #93c5fd;
+      background: #f8fbff;
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .pinned-row {
+      padding: 10px 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .revoked-banner {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-top: 12px;
+      font-size: 14px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span>Case 6 · Chốt &amp; Chia Việc Sau Họp</span>
+      <span class="pill pill-option">Option B · Co-creation Workspace</span>
+    </div>
+    <nav class="topbar-nav">
+      <a class="nav-link" href="../index.html">← Trang xuất phát chung</a>
+      <a class="nav-link" href="../option-a/index.html">Option A</a>
+      <a class="nav-link active" href="index.html">Option B</a>
+      <a class="nav-link" href="../option-c/index.html">Option C</a>
+      <button type="button" class="btn btn-sm" id="btn-global-reset">🔄 Reset về đầu</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="stepper" id="stepper">
+      <span class="step-chip active" data-step="1">1. Bối cảnh cuộc họp</span>
+      <span class="step-chip" data-step="2">2. Duyệt bản nháp AI &amp; Chốt điểm mập mờ</span>
+      <span class="step-chip" data-step="3">3. Bảng ghim nhóm chat &amp; Kiểm soát</span>
+    </div>
+
+    <!-- MÀN HÌNH 1: COMMON CONTEXT (70% INVARIANT) -->
+    <section id="screen-1"></section>
+
+    <!-- MÀN HÌNH 2: CRITICAL INTERACTION (30% VARIABLE — CO-CREATION WORKSPACE) -->
+    <section id="screen-2" style="display: none;">
+      <div class="card">
+        <div class="badge-row">
+          <span class="pill pill-option">Màn hình 2/3 · Không gian duyệt nháp cộng tác (Co-creation)</span>
+          <span class="pill pill-warn" id="pending-counter">Cần bạn kiểm tra 2 điểm chưa chắc chắn</span>
+        </div>
+        <h2 class="section-title">Rà soát bảng nháp đầu việc trước khi ghim vào nhóm</h2>
+        <p class="meta-line">
+          AI đã tóm gọn cuộc họp thành các đầu việc bên dưới (chưa gửi cho ai). Những chỗ cuộc họp nói lấp lửng hoặc đổi ý giữa chừng được đánh dấu màu vàng để bạn tự quyết định.
+        </p>
+
+        <div class="action-bar between" style="margin-top: 0; margin-bottom: 14px;">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn btn-sm" id="btn-add-item">+ Thêm đầu việc khác</button>
+            <button type="button" class="btn btn-sm" id="btn-restore-ai">↩ Khôi phục lại bản nháp AI gốc</button>
+          </div>
+          <button type="button" class="btn btn-sm btn-danger" id="btn-clear-manual">
+            Bỏ bản nháp AI → Tự nhập bảng trống thủ công
+          </button>
+        </div>
+
+        <div class="workspace-layout">
+          <div id="draft-list"></div>
+
+          <aside class="transcript-box" style="position: sticky; top: 72px;">
+            <div class="transcript-header">Bản chép lời gốc để đối chiếu (Bấm “Xem câu gốc” để tô sáng)</div>
+            <div id="side-transcript"></div>
+          </aside>
+        </div>
+
+        <div class="validation-msg" id="validation-msg"></div>
+
+        <div class="action-bar between">
+          <button type="button" class="btn" id="btn-back-s1">← Quay lại bối cảnh</button>
+          <button type="button" class="btn btn-primary" id="btn-publish">
+            Xác nhận &amp; Ghim bảng việc vào nhóm chat →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÀN HÌNH 3: RESULT & USER CONTROL / RECOVERY -->
+    <section id="screen-3" style="display: none;">
+      <div class="card">
+        <div class="badge-row">
+          <span class="pill pill-ok" id="publish-status-pill">Màn hình 3/3 · Đã ghim vào đầu nhóm chat</span>
+          <span class="pill pill-option">Option B · Co-creation</span>
+        </div>
+        <h2 class="section-title">Bảng công việc đã chốt sau cuộc họp</h2>
+        <p class="meta-line" id="publish-meta">
+          Được <strong>Lan (Bạn)</strong> rà soát và ghim cố định đầu phòng chat nhóm 4 người (không bị tin nhắn thường làm trôi).
+        </p>
+
+        <div class="revoked-banner" id="revoked-banner">
+          <strong>Đã thu hồi bản ghim khỏi nhóm chat!</strong> Các thành viên chưa bị gửi nhắc hạn. Bạn có thể mở sửa lại bản nháp hoặc tạo mới bất cứ lúc nào.
+        </div>
+
+        <div class="pinned-board" id="pinned-board"></div>
+
+        <div class="action-bar between">
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="btn" id="btn-edit-again">✏️ Mở lại bản nháp để chỉnh sửa</button>
+            <button type="button" class="btn btn-danger" id="btn-undo-publish">⏪ Thu hồi khỏi nhóm chat (Undo)</button>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-reset-end">🔄 Reset về đầu (Cho lượt thử tiếp theo)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GHI CHÚ ẨN DÀNH RIÊNG CHO ĐIỀU PHỐI VIÊN (PROTOTYPE ANNOTATION) -->
+    <div class="facilitator-drawer">
+      <button type="button" class="facilitator-toggle" id="btn-toggle-annot">
+        [Chỉ dành cho Điều phối viên nhóm: Bấm ẩn/hiện Prototype Annotation — Option B]
+      </button>
+      <div class="facilitator-panel" id="annot-panel">
+        <h4>THÔNG TIN KIỂM THỬ: OPTION B (CO-CREATION DRAFT &amp; AMBIGUITY WARNING)</h4>
+        <strong>Kỳ vọng hành vi của Tester (We expect the tester to):</strong>
+        <ul>
+          <li>Đọc dòng thiết lập kỳ vọng ở Màn hình 1 và bấm tạo bảng nháp mà không sợ AI tự gửi tin nhắn lung tung.</li>
+          <li>Ở Màn hình 2, chú ý tới mục #2 (cảnh báo 2 mốc giờ 15:00 vs 20:00 của Lan) và mục #3 khoanh vàng (chưa rõ Hà hay Tuấn nhận phần số liệu &amp; chưa có hạn).</li>
+          <li>Bấm “Xem câu gốc” để đối chiếu bản chép lời, sửa giờ của Lan về Chủ Nhật 20:00, và tự chọn người phụ trách + hạn cho phần số liệu trước khi bấm Ghim.</li>
+        </ul>
+        <strong>Điểm nóng cần quan sát (Watch for):</strong>
+        <ul>
+          <li>Tester có bấm xem câu trích dẫn gốc không, hay để nguyên giờ sai “Chủ Nhật 15:00” ở mục của Lan?</li>
+          <li>Khi bị chặn chưa cho bấm Ghim vì mục #3 bỏ trống, tester phản ứng dễ hiểu hay khó chịu?</li>
+          <li>Tester chọn gán thẳng cho Hà/Tuấn hay chọn nhãn “Chưa chốt — Cần hỏi lại nhóm”?</li>
+        </ul>
+        <strong>Những thứ CẤM giải thích mớm lời (Do not explain):</strong>
+        <ul>
+          <li>Không nhắc tester rằng giờ của Lan trong bản nháp đang là 15:00 (để tự tester phát hiện hoặc bỏ sót).</li>
+          <li>Không giải thích ý nghĩa khung màu vàng hay nút “Thu hồi khỏi nhóm chat (Undo)”.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <script src="../shared/fixture.js"></script>
+  <script>
+    (function () {
+      var shared = window.LAB19_SHARED;
+
+      function getInitialAiDraft() {
+        return [
+          {
+            id: "item-1",
+            task: "Soạn phần mở đầu & khung slide lý thuyết",
+            owner: "Tuấn",
+            deadline: "Thứ Bảy, 22:00",
+            statusType: "clear",
+            badgeText: "Độ tin cậy cao · Đã chốt rõ",
+            evidenceIds: ["t1", "t2"],
+            evidenceQuote: "[21:38] Minh: “...khung slide lý thuyết Tuấn nhận nhé, tối Thứ Bảy 22:00...” — [21:39] Tuấn: “Ok chốt Thứ Bảy 22:00...”"
+          },
+          {
+            id: "item-2",
+            task: "Thiết kế lại giao diện demo",
+            owner: "Lan (Bạn)",
+            deadline: "Chủ Nhật, 15:00",
+            suggestedFix: "Chủ Nhật, 20:00",
+            statusType: "conflict",
+            badgeText: "⚠️ Có 2 mốc giờ trong cuộc họp (15:00 & 20:00) — Kiểm tra lại",
+            evidenceIds: ["t3", "t4", "t5"],
+            evidenceQuote: "[21:40] Minh hỏi kịp Chủ Nhật 15:00 không → [21:41] Lan: “chắc tối Chủ Nhật 20:00 mình mới xong...” → [21:41] Minh: “ok thế chốt theo giờ tối Chủ Nhật của Lan nhé.”"
+          },
+          {
+            id: "item-3",
+            task: "Tổng hợp số liệu khảo sát 50 form & lọc biểu đồ",
+            owner: "",
+            deadline: "",
+            statusType: "ambiguous",
+            badgeText: "⚠️ AI dừng lại: Cuộc họp chưa chốt 1 người nhận & thiếu hạn cụ thể",
+            evidenceIds: ["t6", "t7", "t8"],
+            evidenceQuote: "[21:43] Minh: “Hà với Tuấn xem ai rảnh thì xử lý sớm giúp nhóm trước khi ghép slide nhé.” — [21:44] Hà: “Để mai mình xem lịch thế nào rồi nhắn lại trên Zalo nha.”"
+          }
+        ];
+      }
+
+      var currentStep = 1;
+      var draftItems = getInitialAiDraft();
+      var isRevoked = false;
+
+      function setStep(step) {
+        currentStep = step;
+        document.getElementById("screen-1").style.display = step === 1 ? "block" : "none";
+        document.getElementById("screen-2").style.display = step === 2 ? "block" : "none";
+        document.getElementById("screen-3").style.display = step === 3 ? "block" : "none";
+
+        var chips = document.querySelectorAll("#stepper .step-chip");
+        chips.forEach(function (chip) {
+          var s = Number(chip.getAttribute("data-step"));
+          chip.classList.remove("active", "done");
+          if (s === step) chip.classList.add("active");
+          else if (s < step) chip.classList.add("done");
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderScreen1() {
+        shared.renderCommonContext(document.getElementById("screen-1"), {
+          optionBadge: "Option B · Mức tự trị vừa (Co-creation Workspace)",
+          expectationText:
+            "AI sẽ phác thảo sẵn bảng nháp các đầu việc từ bản chép lời, nhưng KHÔNG tự đoán mò người nhận hay deadline ở những câu nói lấp lửng và CHƯA gửi gì vào nhóm chat cho tới khi bạn duyệt.",
+          ctaLabel: "Mở bảng nháp đầu việc do AI trích xuất →",
+          onStart: function () {
+            renderWorkspace();
+            setStep(2);
+          }
+        });
+      }
+
+      function renderSideTranscript(highlightIds) {
+        var box = document.getElementById("side-transcript");
+        box.innerHTML = shared.transcript
+          .map(function (line) {
+            var hl = highlightIds && highlightIds.indexOf(line.id) !== -1 ? " highlighted" : "";
+            return (
+              '<div class="transcript-line' +
+              hl +
+              '" id="side-' +
+              line.id +
+              '">' +
+              '<span class="transcript-time">[' +
+              line.time +
+              "]</span> " +
+              "<strong>" +
+              line.speaker +
+              ":</strong> “" +
+              line.text +
+              "”</div>"
+            );
+          })
+          .join("");
+      }
+
+      function updatePendingBadge() {
+        var unresolved = draftItems.filter(function (it) {
+          return !it.owner || !it.deadline.trim() || !it.task.trim();
+        }).length;
+        var el = document.getElementById("pending-counter");
+        if (unresolved > 0) {
+          el.className = "pill pill-warn";
+          el.textContent = "Còn " + unresolved + " mục cần bạn điền chốt trước khi ghim";
+        } else {
+          el.className = "pill pill-ok";
+          el.textContent = "Tất cả các mục đã có người nhận & hạn cụ thể";
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderWorkspace() {
+        renderSideTranscript([]);
+        var listEl = document.getElementById("draft-list");
+        document.getElementById("validation-msg").classList.remove("show");
+
+        if (draftItems.length === 0) {
+          listEl.innerHTML =
+            '<div class="draft-item"><p style="margin:0;color:var(--muted);">Bảng đang trống. Bấm <strong>“+ Thêm đầu việc khác”</strong> để tự nhập thủ công, hoặc bấm <strong>“Khôi phục lại bản nháp AI gốc”</strong>.</p></div>';
+          updatePendingBadge();
+          return;
+        }
+
+        listEl.innerHTML = draftItems
+          .map(function (item, idx) {
+            var isIncomplete = !item.owner || !item.deadline.trim() || !item.task.trim();
+            var cls = "draft-item";
+            if (isIncomplete || item.statusType === "ambiguous") cls += " ambiguous";
+            else if (item.statusType === "conflict") cls += " conflict";
+
+            var pillCls = isIncomplete || item.statusType !== "clear" ? "pill-warn" : "pill-ok";
+            var badgeLabel = isIncomplete
+              ? "⚠️ Cần bạn chốt người phụ trách & thời hạn"
+              : item.badgeText || "Đã điền đủ thông tin";
+
+            var memberOptions =
+              '<option value="">-- Chọn người phụ trách --</option>' +
+              shared.members
+                .map(function (m) {
+                  var sel = item.owner === m ? " selected" : "";
+                  return '<option value="' + escapeHtml(m) + '"' + sel + ">" + escapeHtml(m) + "</option>";
+                })
+                .join("");
+
+            var fixBtnHtml =
+              item.suggestedFix && item.deadline !== item.suggestedFix
+                ? '<div><button type="button" class="quick-fix-chip" data-action="apply-fix" data-idx="' +
+                  idx +
+                  '">Gợi ý từ câu [21:41]: Đổi thành “' +
+                  escapeHtml(item.suggestedFix) +
+                  '”</button></div>'
+                : "";
+
+            var evidenceBtnHtml = item.evidenceQuote
+              ? '<button type="button" class="btn btn-sm" data-action="toggle-evidence" data-idx="' +
+                idx +
+                '">🔍 Xem câu gốc</button>'
+              : "";
+
+            return (
+              '<div class="' +
+              cls +
+              '" data-idx="' +
+              idx +
+              '">' +
+              '  <div class="draft-item-header">' +
+              '    <span class="pill ' +
+              pillCls +
+              '">Mục #' +
+              (idx + 1) +
+              " · " +
+              escapeHtml(badgeLabel) +
+              "</span>" +
+              '    <div style="display:flex;gap:6px;">' +
+              evidenceBtnHtml +
+              '      <button type="button" class="btn btn-sm btn-danger" data-action="remove" data-idx="' +
+              idx +
+              '">✕ Xóa mục</button>' +
+              "    </div>" +
+              "  </div>" +
+              "  <div>" +
+              '    <label class="field-label">Đầu việc cần làm</label>' +
+              '    <input type="text" data-field="task" data-idx="' +
+              idx +
+              '" value="' +
+              escapeHtml(item.task) +
+              '" placeholder="Nhập tên công việc..." />' +
+              "  </div>" +
+              '  <div class="field-grid">' +
+              "    <div>" +
+              '      <label class="field-label">Người chịu trách nhiệm chính</label>' +
+              '      <select data-field="owner" data-idx="' +
+              idx +
+              '">' +
+              memberOptions +
+              "</select>" +
+              "    </div>" +
+              "    <div>" +
+              '      <label class="field-label">Thời hạn cụ thể (Deadline)</label>' +
+              '      <input type="text" data-field="deadline" data-idx="' +
+              idx +
+              '" value="' +
+              escapeHtml(item.deadline) +
+              '" placeholder="VD: Thứ Bảy, 18:00 (hoặc Chờ chốt lại)" />' +
+              fixBtnHtml +
+              "    </div>" +
+              "  </div>" +
+              '  <div class="evidence-drawer" id="ev-' +
+              idx +
+              '"><strong>Trích dẫn nguyên văn từ cuộc họp:</strong><br/>' +
+              escapeHtml(item.evidenceQuote || "") +
+              "</div>" +
+              "</div>"
+            );
+          })
+          .join("");
+
+        updatePendingBadge();
+      }
+
+      document.getElementById("draft-list").addEventListener("input", function (e) {
+        var idx = e.target.getAttribute("data-idx");
+        var field = e.target.getAttribute("data-field");
+        if (idx === null || !field) return;
+        draftItems[Number(idx)][field] = e.target.value;
+        if (field === "deadline" && draftItems[Number(idx)].statusType === "conflict") {
+          draftItems[Number(idx)].badgeText = "Đã được bạn kiểm tra & chỉnh sửa";
+          draftItems[Number(idx)].statusType = "clear";
+        }
+        if (draftItems[Number(idx)].owner && draftItems[Number(idx)].deadline.trim()) {
+          draftItems[Number(idx)].statusType = "clear";
+          draftItems[Number(idx)].badgeText = "Đã được bạn chốt đầy đủ";
+        }
+        updatePendingBadge();
+      });
+
+      document.getElementById("draft-list").addEventListener("change", function (e) {
+        var idx = e.target.getAttribute("data-idx");
+        var field = e.target.getAttribute("data-field");
+        if (idx === null || !field) return;
+        draftItems[Number(idx)][field] = e.target.value;
+        renderWorkspace();
+      });
+
+      document.getElementById("draft-list").addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-action]");
+        if (!btn) return;
+        var action = btn.getAttribute("data-action");
+        var idx = Number(btn.getAttribute("data-idx"));
+
+        if (action === "remove") {
+          draftItems.splice(idx, 1);
+          renderWorkspace();
+        } else if (action === "toggle-evidence") {
+          var drawer = document.getElementById("ev-" + idx);
+          if (drawer) {
+            var willOpen = !drawer.classList.contains("open");
+            drawer.classList.toggle("open", willOpen);
+            renderSideTranscript(willOpen ? draftItems[idx].evidenceIds : []);
+          }
+        } else if (action === "apply-fix") {
+          draftItems[idx].deadline = draftItems[idx].suggestedFix;
+          draftItems[idx].statusType = "clear";
+          draftItems[idx].badgeText = "Đã cập nhật theo câu nói [21:41]";
+          renderWorkspace();
+        }
+      });
+
+      document.getElementById("btn-add-item").addEventListener("click", function () {
+        draftItems.push({
+          id: "manual-" + Date.now(),
+          task: "",
+          owner: "",
+          deadline: "",
+          statusType: "ambiguous",
+          badgeText: "Mục do bạn tự thêm thủ công",
+          evidenceIds: [],
+          evidenceQuote: ""
+        });
+        renderWorkspace();
+      });
+
+      document.getElementById("btn-restore-ai").addEventListener("click", function () {
+        draftItems = getInitialAiDraft();
+        renderWorkspace();
+      });
+
+      document.getElementById("btn-clear-manual").addEventListener("click", function () {
+        draftItems = [
+          {
+            id: "manual-1",
+            task: "",
+            owner: "",
+            deadline: "",
+            statusType: "ambiguous",
+            badgeText: "Nhập thủ công (Đã tắt gợi ý AI)",
+            evidenceIds: [],
+            evidenceQuote: ""
+          }
+        ];
+        renderWorkspace();
+      });
+
+      document.getElementById("btn-back-s1").addEventListener("click", function () {
+        setStep(1);
+      });
+
+      document.getElementById("btn-publish").addEventListener("click", function () {
+        var msgEl = document.getElementById("validation-msg");
+        if (draftItems.length === 0) {
+          msgEl.textContent = "Bảng việc đang trống. Vui lòng thêm ít nhất 1 đầu việc trước khi ghim.";
+          msgEl.classList.add("show");
+          return;
+        }
+        var missing = [];
+        draftItems.forEach(function (it, i) {
+          if (!it.task.trim() || !it.owner || !it.deadline.trim()) {
+            missing.push("Mục #" + (i + 1));
+          }
+        });
+        if (missing.length > 0) {
+          msgEl.textContent =
+            "Chưa thể ghim lên nhóm vì " +
+            missing.join(", ") +
+            " còn thiếu Tên việc, Người phụ trách hoặc Thời hạn. Vui lòng điền đủ (hoặc chọn “Chưa chốt — Cần hỏi lại nhóm”) để tránh hiểu nhầm sau họp.";
+          msgEl.classList.add("show");
+          return;
+        }
+        isRevoked = false;
+        renderResultScreen();
+        setStep(3);
+      });
+
+      function renderResultScreen() {
+        var pill = document.getElementById("publish-status-pill");
+        var banner = document.getElementById("revoked-banner");
+        var board = document.getElementById("pinned-board");
+        var undoBtn = document.getElementById("btn-undo-publish");
+
+        if (isRevoked) {
+          pill.className = "pill pill-warn";
+          pill.textContent = "Màn hình 3/3 · Bản ghim đã được thu hồi";
+          banner.style.display = "block";
+          board.style.opacity = "0.55";
+          undoBtn.disabled = true;
+        } else {
+          pill.className = "pill pill-ok";
+          pill.textContent = "Màn hình 3/3 · Đã ghim cố định đầu phòng chat";
+          banner.style.display = "none";
+          board.style.opacity = "1";
+          undoBtn.disabled = false;
+        }
+
+        board.innerHTML =
+          '<div style="font-size:12.5px;font-weight:700;color:var(--primary);margin-bottom:10px;">📌 BẢNG CÔNG VIỆC GHIM ĐẦU NHÓM CHAT (4 THÀNH VIÊN) — ĐÃ DUYỆT BỞI LAN</div>' +
+          draftItems
+            .map(function (it, idx) {
+              return (
+                '<div class="pinned-row">' +
+                "  <div>" +
+                "    <strong>" +
+                (idx + 1) +
+                ". " +
+                escapeHtml(it.task) +
+                "</strong>" +
+                '    <div style="font-size:13px;color:var(--muted);margin-top:2px;">Phụ trách: <strong>' +
+                escapeHtml(it.owner) +
+                "</strong> · Hạn: <strong>" +
+                escapeHtml(it.deadline) +
+                "</strong></div>" +
+                "  </div>" +
+                '  <span class="pill pill-neutral">Nhắc trước hạn 6 giờ</span>' +
+                "</div>"
+              );
+            })
+            .join("");
+      }
+
+      document.getElementById("btn-edit-again").addEventListener("click", function () {
+        renderWorkspace();
+        setStep(2);
+      });
+
+      document.getElementById("btn-undo-publish").addEventListener("click", function () {
+        isRevoked = true;
+        renderResultScreen();
+      });
+
+      function fullReset() {
+        draftItems = getInitialAiDraft();
+        isRevoked = false;
+        renderScreen1();
+        setStep(1);
+      }
+
+      document.getElementById("btn-reset-end").addEventListener("click", fullReset);
+      document.getElementById("btn-global-reset").addEventListener("click", fullReset);
+
+      document.getElementById("btn-toggle-annot").addEventListener("click", function () {
+        document.getElementById("annot-panel").classList.toggle("open");
+      });
+
+      // Khởi chạy ở Màn hình 1
+      renderScreen1();
+      setStep(1);
+    })();
+  </script>
+</body>
+</html>
