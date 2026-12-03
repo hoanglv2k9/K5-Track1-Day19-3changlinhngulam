@@ -8,11 +8,11 @@
 
 | Nội dung đối chiếu | Feedback 1 – Hiếu (`2A202603402`, P1) | Feedback 2 – Hoàng (`2A202603357`, P2) | Feedback 3 – Huy (`2A202603768`, P3) | Quy luật lặp lại (Pattern) hoặc Điểm đối lập |
 |---|---|---|---|---|
-| **First Action:** Điểm chạm đầu tiên | TODO | TODO | TODO | TODO |
-| **Major Breakdown:** Điểm tắc nghẽn lớn nhất | TODO | TODO | TODO | TODO |
-| **Control Taken:** Cách người dùng lấy lại quyền kiểm soát | TODO | TODO | TODO | TODO |
-| **Selected Option:** Phương án được chọn | Option `...` (TODO) | Option `...` (TODO) | Option `...` (TODO) | TODO |
-| **Key Trade-off:** Sự đánh đổi then chốt | TODO | TODO | TODO | TODO |
+| **First Action:** Điểm chạm đầu tiên | Trong option A, tester nhìn field "ghi đầu việc" trước tiên | TODO | TODO | TODO |
+| **Major Breakdown:** Điểm tắc nghẽn lớn nhất | Trong option A, tester không biết điền gì và ấn vào đâu để ghi nhận | TODO | TODO | TODO |
+| **Control Taken:** Cách người dùng lấy lại quyền kiểm soát | Tester dùng nút Edit để chỉnh sửa đề xuất của AI ở Option C | TODO | TODO | TODO |
+| **Selected Option:** Phương án được chọn | Option B | Option `...` (TODO) | Option `...` (TODO) | TODO |
+| **Key Trade-off:** Sự đánh đổi then chốt | Tester không tin AI hoàn toàn, chấp nhận đánh đổi thêm một bước review để đảm bảo chính xác câu gốc | TODO | TODO | TODO |
 
 ---
 
