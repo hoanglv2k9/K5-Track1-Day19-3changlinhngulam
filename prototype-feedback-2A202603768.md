@@ -21,14 +21,14 @@
 
 ## 2. Bóc tách 4 Tầng Tư Duy (The 4 Cognitive Layers)
 
-1. **OBSERVED (Quan sát khách quan thuần túy — thao tác & exact quotes):**
+1. **OBSERVED (Quan sát khách quan thuần túy):**
    - Ở Option C, P3 mở câu gốc ở cả 3 thẻ, bấm "Đổi hạn" ở thẻ 2 nhưng bấm lưu luôn khi chưa đổi từ 15:00 sang 20:00, và bấm "Thu hồi thẻ" với thẻ số liệu 50 form rồi bấm chốt.
    - Ở Option A, P3 bấm "Tìm câu gốc" trước khi gõ tên việc, mất nhiều thời gian gõ tay, điền nhầm người/hạn ở dòng 1 và 2, cuối cùng xóa dòng số liệu 50 form.
    - Ở Option B, P3 bấm nút gợi ý đổi hạn 20:00 thành công ở mục 2 và tự gán Hà cùng hạn 18:00 Thứ 6 ở mục 3.
-2. **INTERPRETED (Diễn giải nguyên nhân tâm lý / rào cản nhận thức):**
+2. **INTERPRETED (Diễn giải nhận định của người làm sản phẩm):**
    - P3 ưu tiên giảm công sức ghi chép sau họp hơn là tự nhập từ đầu; khi phải tự điền bảng trống ở A, việc vừa nhớ nội dung họp vừa gõ khiến người dùng dễ nhầm lẫn.
    - Ở Option C, thao tác đổi hạn đang tách làm hai bước (chọn gợi ý rồi mới bấm lưu) nên P3 dễ bấm nhầm lưu luôn giá trị cũ 15:00 mà tưởng là đã sửa xong vì thẻ vẫn chuyển sang trạng thái đã kiểm tra.
-3. **DECIDED — NEXT CHANGE (Đề xuất thay đổi cụ thể từ phiên thử này):**
+3. **DECIDED — NEXT CHANGE (Quyết định hành động cụ thể cho vòng sau):**
    - Ở Option C, cho phép bấm vào gợi ý giờ là áp dụng luôn (hoặc chặn không báo "đã sửa" nếu giá trị lưu giống hệt giá trị cũ), và với thẻ độ tin cậy thấp nên có nút chuyển sang "Chờ hỏi lại nhóm" thay vì chỉ có nút thu hồi xóa hẳn.
-4. **STILL UNPROVEN (Điều vẫn chưa thể chứng minh chỉ từ phiên thử này):**
+4. **STILL UNPROVEN (Điều vẫn chưa thể chứng minh):**
    - Mới thử trên 1 người trong tình huống mô phỏng; chưa biết ngoài thực tế khi họp xong người dùng có kịp mở xem lại trong 15 phút trước khi AI tự chốt hay không, và các thành viên khác trong nhóm có thấy phiền nếu bị AI tự đẩy thẻ nhầm hay không.
