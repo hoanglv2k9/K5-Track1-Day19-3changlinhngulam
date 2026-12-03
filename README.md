@@ -13,9 +13,9 @@
 ## 2. Hypothesis Problem
 
 - **Phát biểu giả thuyết vấn đề (5 thành tố):**
-  > Khi **[TODO: Situation]**, **[TODO: User]** gặp khó khi **[TODO: Job]** bởi vì **[TODO: Barrier]**, dẫn đến **[TODO: Consequence]**.
-- **Bằng chứng kế thừa từ Insight Summary Ngày 17:** TODO
-- **Ẩn số then chốt cần buổi thử hôm nay trả lời:** TODO
+  > Khi buổi họp nhóm vừa kết thúc, thành viên nhận việc gặp khó khi xác định mình phụ trách việc gì và phải hoàn thành khi nào, bởi vì nhóm chưa chốt rõ người phụ trách và hạn cuối cho từng việc, dẫn đến việc họ phải nhắn hỏi lại, có khi còn hiểu nhầm và làm trùng phần việc của nhau.
+- **Bằng chứng kế thừa từ Insight Summary Ngày 17:** *“Họp xong thì mọi người out chứ không ai nói với ai là cần phải làm điều gì cụ thể.”* Rồi: *“Hôm sau mình nhắn nhóm hỏi lại khi nào hết hạn thì mới biết là vào thứ Sáu.”* (Hiếu, P1)
+- **Ẩn số then chốt cần buổi thử hôm nay trả lời:** Sau khi xem lại nội dung họp, người thử có xác định được hạn cuối cho việc của mình và nhận ra việc nào vẫn cần hỏi lại trước khi gửi kết quả cho nhóm không?
 
 ---
 
@@ -25,7 +25,7 @@
 
 | Phương án | Cơ chế vận hành & Phân vai Người – AI | Phụ trách dựng | Link Prototype |
 |---|---|---|---|
-| **Option A** | TODO | Đỗ Minh Hiếu (`2A202603402`) | [Mở Option A](https://hoanglv2k9.github.io/K5-Track1-Day19-3changlinhngulam/prototypes/option-a/) *(mã nguồn: [`prototypes/option-a/`](prototypes/option-a/))* |
+| **Option A** | **User-Led + AI Suggest-on-Demand (Tự trị thấp):** Người dùng tự ghi việc / người / deadline; chỉ khi người dùng bấm *“Tìm câu gốc”* thì AI mới trích câu liên quan để đối chiếu; xem trước rồi tự gửi, có Thu hồi (Undo) & Reset. | Đỗ Minh Hiếu (`2A202603402`) | [Mở Option A](https://hoanglv2k9.github.io/K5-Track1-Day19-3changlinhngulam/prototypes/option-a/) *(mã nguồn: [`prototypes/option-a/`](prototypes/option-a/))* |
 | **Option B** | **Co-creation Draft & Ambiguity Warning (Tự trị vừa):** AI phác thảo sẵn bảng nháp đầu việc kèm trích dẫn câu nói gốc, nhưng khoanh vàng dừng lại ở các mục nói lấp lửng/xung đột giờ để người dùng tự rà soát, điền chốt xong mới ghim lên nhóm chat (có chỉnh sửa tại chỗ, bỏ nháp nhập tay & thu hồi Undo). | Lê Văn Hoàng (`2A202603357`) | [Mở Option B](https://hoanglv2k9.github.io/K5-Track1-Day19-3changlinhngulam/prototypes/option-b/) *(mã nguồn: [`prototypes/option-b/`](prototypes/option-b/))* |
 | **Option C** | TODO | Nguyễn Quang Huy (`2A202603768`) | [Mở Option C](https://hoanglv2k9.github.io/K5-Track1-Day19-3changlinhngulam/prototypes/option-c/) *(mã nguồn: [`prototypes/option-c/`](prototypes/option-c/))* |
 
@@ -34,8 +34,8 @@
 ## 4. Đóng góp của từng thành viên
 
 ### Đỗ Minh Hiếu – 2A202603402
-- **Option phụ trách dựng:** Option A (`prototypes/option-a/`)
-- **Đóng góp vào Human–AI Decision Table & Thiết kế chung:** TODO
+- **Option phụ trách dựng:** Option A ([`prototypes/option-a/index.html`](prototypes/option-a/index.html)).
+- **Đóng góp vào Human–AI Decision Table & Thiết kế chung:** Viết 5 parts giả thuyết chặng 1 + bảng 2.1 (70% invariant) + 5 tiêu chí option A (2.2) + distance check A-B + 4 trụ cột cho option A (chặng 3) trong [three-option-design-sheet.md](three-option-design-sheet.md)
 - **Kiểm thử thực địa & Hỗ trợ đồng đội:** Điều phối phiên thử trọn bộ A/B/C với Tester P1 ([prototype-feedback-2A202603402.md](prototype-feedback-2A202603402.md)); TODO.
 
 ### Lê Văn Hoàng – 2A202603357
@@ -76,6 +76,6 @@
 > Bản đầy đủ xem tại [ai-support-log.md](ai-support-log.md).
 
 - **Lê Văn Hoàng (`2A202603357`):** Dùng Antigravity để tạo khung repo nhóm, dữ liệu cuộc họp mẫu & CSS dùng chung (`prototypes/shared/`), viết mã HTML/CSS/JS cho **Micro-prototype Option B** (`prototypes/option-b/`) và nháp cột thiết kế Option B; tự rà soát lại dữ liệu mẫu sát với sự cố Ngày 17 và giữ trống hoàn toàn dữ liệu kiểm thử thực tế.
-- **Đỗ Minh Hiếu (`2A202603402`):** TODO
+- **Đỗ Minh Hiếu (`2A202603402`):** Dùng Claude Code để soạn nháp các ô Option A, câu Hypothesis Problem và viết mã Micro-prototype Option A (`prototypes/option-a/`); tự điền lại toàn bộ từ draft và rà lại cho khớp dữ liệu mẫu chung; không dùng AI cho phần đóng góp cá nhân và phiếu feedback.
 - **Nguyễn Quang Huy (`2A202603768`):** TODO
 - **Những điểm AI gợi ý chưa sát / sai sót và nhóm đã tự tay chỉnh sửa:** TODO

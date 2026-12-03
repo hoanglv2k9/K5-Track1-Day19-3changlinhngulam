@@ -9,9 +9,10 @@
   - *Insight 2 (P1, P3):* Có biên bản dài hoặc tin nhắn tóm tắt trong nhóm chat vẫn chưa đủ vì biên bản dài không ai đọc kỹ, còn tin nhắn ngắn nhanh chóng bị trôi.
   - *Insight 3 (P1, P3):* Hậu quả thực tế là hiểu nhầm/làm trùng phần số liệu, tốn ~20 phút rà lại và ~2 tiếng làm bù.
 - **Hypothesis Problem nhóm chọn làm tiếp (đủ 5 thành tố):**
-  > Khi **[TODO: Situation]**, **[TODO: User]** gặp khó khi **[TODO: Job]** bởi vì **[TODO: Barrier]**, dẫn đến **[TODO: Consequence]**.
+  > Khi buổi họp nhóm vừa kết thúc, thành viên nhận việc gặp khó khi xác định mình phụ trách việc gì và phải hoàn thành khi nào, bởi vì nhóm chưa chốt rõ người phụ trách và hạn cuối cho từng việc, dẫn đến việc họ phải nhắn hỏi lại, có khi còn hiểu nhầm và làm trùng phần việc của nhau.
+- **Bằng chứng từ Insight Summary Ngày 17:** *“Họp xong thì mọi người out chứ không ai nói với ai là cần phải làm điều gì cụ thể.”* Rồi: *“Hôm sau mình nhắn nhóm hỏi lại khi nào hết hạn thì mới biết là vào thứ Sáu.”* (Hiếu, P1)
 - **Ẩn số then chốt muốn buổi thử prototype trả lời:**
-  - TODO
+  - Sau khi xem lại nội dung họp, người thử có xác định được hạn cuối cho việc của mình và nhận ra việc nào vẫn cần hỏi lại trước khi gửi kết quả cho nhóm không?
 
 ---
 
@@ -21,25 +22,25 @@
 
 | Thành phần giữ nguyên | Quyết định thống nhất chung cho cả 3 Option (A / B / C) |
 |---|---|
-| **Target User (Người dùng mục tiêu)** | TODO |
-| **Situation (Bối cảnh phát sinh)** | TODO |
-| **Task (Nhiệm vụ cần thực hiện)** | TODO |
-| **Desired Outcome (Kết quả mong đợi)** | TODO |
+| **Target User (Người dùng mục tiêu)** | Thành viên nhận việc trong nhóm. Lan là tester tham gia nhận việc và rà soát danh sách cho nhóm. |
+| **Situation (Bối cảnh phát sinh)** | Lúc 21:45 tối thứ Năm, nhóm 4 người vừa kết thúc buổi Google Meet bàn việc chuẩn bị bài thuyết trình giữa kỳ. Lan cần rà lại những gì cả nhóm vừa thống nhất. |
+| **Task (Nhiệm vụ cần thực hiện)** | Trong vai Lan, hãy rà lại ai làm việc gì, hạn nào đã thống nhất và mục nào còn cần xác nhận, rồi lưu hoặc gửi danh sách cho nhóm. |
+| **Desired Outcome (Kết quả mong đợi)** | Danh sách ghi đúng Tuấn phụ trách phần mở đầu và khung slide, hạn 22:00 thứ Bảy; Lan phụ trách giao diện demo, hạn đã đổi sang 20:00 Chủ nhật. Với phần số liệu 50 form, danh sách thể hiện rõ nhóm còn phải xác nhận người phụ trách và hạn cụ thể. |
 | **Content / Data Fixture (Dữ liệu mẫu dùng chung)** | Bản chép lời 8 lượt thoại cuối buổi họp nhóm 4 người (*Minh, Lan, Tuấn, Hà* — `21:38 → 21:44` trong [`prototypes/shared/fixture.js`](prototypes/shared/fixture.js)): có 1 việc rõ ràng (Tuấn), 1 việc đổi giờ phút chót (`15:00 → 20:00` của Lan) và 1 việc nói lấp lửng chưa chốt người/hạn (tổng hợp số liệu 50 form). |
 
 ### 2.2 Những thành tố BẮT BUỘC KHÁC BIỆT (30% Variables across A/B/C)
 
 | Tiêu chí phân kỳ | Option A | Option B | Option C |
 |---|---|---|---|
-| **Solution Mechanism (Cơ chế vận hành)** | TODO | **Co-creation Draft & Ambiguity Warning:** AI chuyển bản chép lời thành bảng nháp đầu việc ngắn trong không gian duyệt riêng, tự điền mục rõ ràng nhưng **khoanh vàng dừng lại** ở các mục nói lấp lửng/xung đột giờ để người dùng chốt xong mới ghim lên nhóm. | TODO |
-| **User Action (Người dùng làm gì?)** | TODO | Mở bảng nháp, đối chiếu câu nói gốc, trực tiếp chọn người phụ trách / điền hoặc sửa hạn ở các mục cảnh báo vàng rồi bấm xác nhận ghim. | TODO |
-| **AI Action (AI làm gì?)** | TODO | Trích xuất dự thảo các đầu việc từ lời thoại, đính kèm câu nói gốc theo mốc giờ, phát hiện chỗ xung đột giờ hoặc chưa chốt 1 người nhận để gắn cờ cảnh báo thay vì tự đoán bừa. | TODO |
-| **Trigger (Điểm kích hoạt)** | TODO | Gợi ý mở bản nháp khi kết thúc họp, nhưng **chỉ sinh không gian nháp riêng khi người dùng bấm mở** và chỉ công bố cho cả nhóm sau khi người dùng bấm xác nhận. | TODO |
-| **Primary Trade-off (Sự đánh đổi chính)** | TODO | Giảm công gõ từ đầu (nhanh hơn A) và tránh rủi ro báo nhầm cho cả nhóm (an toàn hơn C), **đánh đổi bằng việc buộc người rà soát tốn 1–2 phút xử lý hết các mục cảnh báo vàng** mới phát hành được. | TODO |
+| **Solution Mechanism (Cơ chế vận hành)** | **User-Led + AI Suggest-on-Demand:** Người dùng tự ghi việc / người / deadline; khi nào người dùng muốn tìm câu gốc thì AI trích câu liên quan để người dùng đối chiếu. | **Co-creation Draft & Ambiguity Warning:** AI chuyển bản chép lời thành bảng nháp đầu việc ngắn trong không gian duyệt riêng, tự điền mục rõ ràng nhưng **khoanh vàng dừng lại** ở các mục nói lấp lửng/xung đột giờ để người dùng chốt xong mới ghim lên nhóm. | TODO |
+| **User Action (Người dùng làm gì?)** | Tự gõ / ghi chép từng việc, tự chọn người, tự gõ deadline; khi nào muốn tìm câu gốc thì bấm nút tương ứng, tự quyết định chọn hoặc bỏ, xem lại bản xem trước rồi mới bấm gửi. | Mở bảng nháp, đối chiếu câu nói gốc, trực tiếp chọn người phụ trách / điền hoặc sửa hạn ở các mục cảnh báo vàng rồi bấm xác nhận ghim. | TODO |
+| **AI Action (AI làm gì?)** | Chỉ tìm và trích nguyên văn câu gốc và mốc giờ khớp tên việc người dùng gõ; có 2 mốc giờ hoặc chưa ai chốt thì cảnh báo; không bịa, không tự điền, không tự gửi. | Trích xuất dự thảo các đầu việc từ lời thoại, đính kèm câu nói gốc theo mốc giờ, phát hiện chỗ xung đột giờ hoặc chưa chốt 1 người nhận để gắn cờ cảnh báo thay vì tự đoán bừa. | TODO |
+| **Trigger (Điểm kích hoạt)** | Chỉ khi người dùng bấm nút *“Tìm câu gốc”* (người bấm gọi). | Gợi ý mở bản nháp khi kết thúc họp, nhưng **chỉ sinh không gian nháp riêng khi người dùng bấm mở** và chỉ công bố cho cả nhóm sau khi người dùng bấm xác nhận. | TODO |
+| **Primary Trade-off (Sự đánh đổi chính)** | Người dùng toàn quyền, không để AI tự gán nhầm; nhưng phải gõ từ đầu (tốn công) và dễ bỏ sót thông tin. | Giảm công gõ từ đầu (nhanh hơn A) và tránh rủi ro báo nhầm cho cả nhóm (an toàn hơn C), **đánh đổi bằng việc buộc người rà soát tốn 1–2 phút xử lý hết các mục cảnh báo vàng** mới phát hành được. | TODO |
 
 ### 2.3 Distance Check (Kiểm tra khoảng cách giải pháp — không nhắc màu sắc/bố cục/câu chữ)
 
-- **Option A khác Option B ở chỗ:** TODO
+- **Option A khác Option B ở chỗ:** Ở A, người dùng tự viết và AI chỉ chạy khi được gọi, chỉ trả về câu gốc, không đề xuất công việc, người hay deadline; còn ở B, AI soạn sẵn bản nháp trước, người dùng chỉ rà soát, sửa xong rồi chốt.
 - **Option B khác Option C ở chỗ:** Option B giữ mọi kết quả trích xuất của AI ở trạng thái bản nháp riêng và chặn chưa cho phát hành khi còn mục mập mờ để con người quyết định trước (*Ask before dispatch*), trong khi Option C để AI chủ động phân phối thẻ việc và lên lịch nhắc ngay sau cuộc họp cho từng thành viên rồi mới cho phép sửa hoặc hoàn tác trong khoảng thời gian chờ (*Act first, review/undo after*).
 - **Option A khác Option C ở chỗ:** TODO
 
@@ -49,10 +50,10 @@
 
 | Trụ cột thiết kế Human–AI | Option A | Option B | Option C |
 |---|---|---|---|
-| **1. Expectation (Kỳ vọng):** Người dùng hiểu năng lực & giới hạn của AI bằng cách nào trước khi bấm? | TODO | Khung thông báo ngay trước nút mở nháp nêu rõ: AI chỉ phác thảo bảng nháp từ lời thoại, **không tự bịa người nhận/deadline cho câu nói lấp lửng** và **chưa gửi gì vào nhóm chat** khi bạn chưa duyệt. | TODO |
-| **2. Role & Agency (Phân vai):** AI sẽ *Act*, *Ask* hay *Don't Act* ở khoảnh khắc then chốt? Vì sao? Cái giá khi AI sai? | TODO | **Act** khi gom câu thoại rõ thành dòng nháp; **Ask** khi có 2 mốc giờ xung đột (`15:00` vs `20:00`) và trước khi ghim lên nhóm; **Don't Act** (để trống bắt người chọn) khi cuộc họp nhắc 2 tên (*“Hà với Tuấn xem ai rảnh”*) chưa chốt 1 người — vì gán sai người sẽ gây ỷ lại làm sót việc chung. | TODO |
-| **3. Evidence & Uncertainty (Minh chứng & Độ bất định):** Căn cứ trích dẫn câu gốc và cảnh báo chỗ mập mờ/thiếu hạn hiển thị ra sao? | TODO | Nút `🔍 Xem câu gốc` dưới từng mục mở nguyên văn câu thoại kèm mốc giờ và tô sáng dòng tương ứng trên bản chép lời gốc; mục đổi giờ có nhãn cảnh báo + chip gợi ý giờ chốt cuối, mục thiếu người/hạn khoanh viền vàng và đếm số mục cần chốt trên đầu trang. | TODO |
-| **4. Control & Recovery (Kiểm soát & Phục hồi):** Người dùng can thiệp (*Preview / Edit / Reject / Stop / Undo*) và quay về thủ công bằng cách nào? | TODO | Xem trước toàn bộ nháp (*Preview*), sửa trực tiếp từng ô (*Edit*), xóa mục sai (*Reject*), khôi phục nháp gốc, hoặc bấm *“Bỏ bản nháp AI → Tự nhập bảng trống thủ công”* (*Fallback*); sau khi ghim vẫn có nút *“Mở lại sửa”*, *“Thu hồi khỏi nhóm chat (Undo)”* và *Reset*. | TODO |
+| **1. Expectation (Kỳ vọng):** Người dùng hiểu năng lực & giới hạn của AI bằng cách nào trước khi bấm? | Có 1 dòng kỳ vọng ở màn 1: người dùng tự điền, AI chỉ hỗ trợ tìm câu gốc, người dùng tự gửi. Màn 2 gắn nhãn *“AI chỉ chạy khi bấm Tìm câu gốc”*. | Khung thông báo ngay trước nút mở nháp nêu rõ: AI chỉ phác thảo bảng nháp từ lời thoại, **không tự bịa người nhận/deadline cho câu nói lấp lửng** và **chưa gửi gì vào nhóm chat** khi bạn chưa duyệt. | TODO |
+| **2. Role & Agency (Phân vai):** AI sẽ *Act*, *Ask* hay *Don't Act* ở khoảnh khắc then chốt? Vì sao? Cái giá khi AI sai? | **Don't Act** với nội dung danh sách cần ghi, **Act** ở mức chỉ đọc (read-only), vì gán sai người/deadline gây hiểu nhầm và làm trùng ~2 tiếng (Day 17). **Cái giá khi sai:** thấp – AI chỉ có thể trích sai hoặc thiếu câu gốc, người dùng vẫn thấy được kết quả trước khi gửi, danh sách không bị AI đụng tới. | **Act** khi gom câu thoại rõ thành dòng nháp; **Ask** khi có 2 mốc giờ xung đột (`15:00` vs `20:00`) và trước khi ghim lên nhóm; **Don't Act** (để trống bắt người chọn) khi cuộc họp nhắc 2 tên (*“Hà với Tuấn xem ai rảnh”*) chưa chốt 1 người — vì gán sai người sẽ gây ỷ lại làm sót việc chung. | TODO |
+| **3. Evidence & Uncertainty (Minh chứng & Độ bất định):** Căn cứ trích dẫn câu gốc và cảnh báo chỗ mập mờ/thiếu hạn hiển thị ra sao? | Câu gốc hiện nguyên văn kèm mốc giờ và được tô sáng; có 2 mốc giờ, nhắc nhiều người hoặc không có hạn thì cảnh báo để người dùng tự chọn; không tìm thấy thì báo không tìm thấy. | Nút `🔍 Xem câu gốc` dưới từng mục mở nguyên văn câu thoại kèm mốc giờ và tô sáng dòng tương ứng trên bản chép lời gốc; mục đổi giờ có nhãn cảnh báo + chip gợi ý giờ chốt cuối, mục thiếu người/hạn khoanh viền vàng và đếm số mục cần chốt trên đầu trang. | TODO |
+| **4. Control & Recovery (Kiểm soát & Phục hồi):** Người dùng can thiệp (*Preview / Edit / Reject / Stop / Undo*) và quay về thủ công bằng cách nào? | Bỏ qua gợi ý, gỡ câu đã ghim, sửa / xoá / thêm dòng; màn 3 là chỗ xem trước, chưa gửi, có nút quay lại sửa và huỷ danh sách để ghi lại từ đầu; sau khi gửi có nút thu hồi (Undo) và Reset về đầu. **Fallback:** làm thủ công từ đầu, không cần gọi AI. | Xem trước toàn bộ nháp (*Preview*), sửa trực tiếp từng ô (*Edit*), xóa mục sai (*Reject*), khôi phục nháp gốc, hoặc bấm *“Bỏ bản nháp AI → Tự nhập bảng trống thủ công”* (*Fallback*); sau khi ghim vẫn có nút *“Mở lại sửa”*, *“Thu hồi khỏi nhóm chat (Undo)”* và *Reset*. | TODO |
 
 ---
 

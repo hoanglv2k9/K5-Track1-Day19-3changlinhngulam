@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Option A · User-Led + AI Suggest-on-Demand — 3changlinhngulam</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+  <style>
+    .workspace-layout {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 800px) {
+      .workspace-layout { grid-template-columns: 1fr; }
+    }
+    .row-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .row-head strong { font-size: 14px; }
+    .field-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .field-grid { grid-template-columns: 1fr; }
+    }
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .suggest-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      font-size: 13px;
+      color: #334155;
+    }
+    .suggest-box .quote { margin: 4px 0; }
+    .suggest-note {
+      margin-top: 6px;
+      padding: 6px 9px;
+      border-radius: 6px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      font-weight: 600;
+    }
+    .suggest-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    .pinned-quote {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-left: 3px solid var(--primary);
+      background: var(--primary-soft);
+      font-size: 13px;
+      border-radius: 4px;
+    }
+    .validation-msg {
+      background: var(--danger-soft);
+      border: 1px solid #fca5a5;
+      color: var(--danger);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      margin-top: 12px;
+      display: none;
+    }
+    .validation-msg.show { display: block; }
+    .result-board {
+      border: 2px solid #93c5fd;
+      background: #f8fbff;
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .result-row {
+      padding: 10px 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+    .result-row .missing { color: var(--warn-text); font-weight: 600; }
+    .result-row .src { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+    .status-banner {
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+    .status-banner.draft { background: #f1f5f9; border: 1px solid var(--border); }
+    .status-banner.sent { background: var(--ok-bg); border: 1px solid var(--ok-border); color: var(--ok-text); }
+    .status-banner.revoked { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span>Case 6 · Chốt &amp; Chia Việc Sau Họp</span>
+      <span class="pill pill-option">Option A · User-Led</span>
+    </div>
+    <nav class="topbar-nav">
+      <a class="nav-link" href="../index.html">← Trang xuất phát chung</a>
+      <a class="nav-link active" href="index.html">Option A</a>
+      <a class="nav-link" href="../option-b/index.html">Option B</a>
+      <a class="nav-link" href="../option-c/index.html">Option C</a>
+      <button type="button" class="btn btn-sm" id="btn-global-reset">🔄 Reset về đầu</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="stepper" id="stepper">
+      <span class="step-chip active" data-step="1">1. Bối cảnh cuộc họp</span>
+      <span class="step-chip" data-step="2">2. Tự ghi danh sách việc (gọi AI khi cần)</span>
+      <span class="step-chip" data-step="3">3. Xem lại &amp; Gửi nhóm</span>
+    </div>
+
+    <!-- MÀN HÌNH 1: COMMON CONTEXT (70% INVARIANT) -->
+    <section id="screen-1"></section>
+
+    <!-- MÀN HÌNH 2: CRITICAL INTERACTION (30% VARIABLE — USER-LED + SUGGEST ON DEMAND) -->
+    <section id="screen-2" style="display: none;">
+      <div class="card">
+        <div class="badge-row">
+          <span class="pill pill-option">Màn hình 2/3 · Bạn tự ghi danh sách việc</span>
+          <span class="pill pill-neutral">AI chỉ chạy khi bạn bấm “Tìm câu gốc”</span>
+        </div>
+        <h2 class="section-title">Ghi lại: Việc gì – Ai làm – Hạn khi nào</h2>
+        <p class="meta-line">
+          Bảng đang trống. Bạn tự điền từng dòng. Muốn kiểm tra lại cuộc họp đã nói gì về một việc, gõ tên việc rồi bấm
+          <strong>“🔍 Tìm câu gốc”</strong> ở dòng đó.
+        </p>
+
+        <div class="workspace-layout">
+          <div>
+            <div id="row-list"></div>
+            <button type="button" class="btn btn-sm" id="btn-add-row">+ Thêm dòng</button>
+          </div>
+          <aside class="transcript-box" style="position: sticky; top: 72px;">
+            <div class="transcript-header">Bản chép lời gốc (tô vàng = câu AI tìm thấy)</div>
+            <div id="side-transcript"></div>
+          </aside>
+        </div>
+
+        <div class="validation-msg" id="validation-msg"></div>
+
+        <div class="action-bar between">
+          <button type="button" class="btn" id="btn-back-s1">← Quay lại bối cảnh</button>
+          <button type="button" class="btn btn-primary" id="btn-preview">Xem lại danh sách trước khi gửi →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÀN HÌNH 3: RESULT & USER DECISION -->
+    <section id="screen-3" style="display: none;">
+      <div class="card">
+        <div class="badge-row">
+          <span class="pill pill-neutral" id="status-pill">Màn hình 3/3 · Bản xem trước — chưa gửi</span>
+          <span class="pill pill-option">Option A · User-Led</span>
+        </div>
+        <h2 class="section-title">Danh sách việc sau cuộc họp</h2>
+        <div class="status-banner draft" id="status-banner"></div>
+        <div class="result-board" id="result-board"></div>
+
+        <div class="action-bar between">
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="btn" id="btn-edit-again">✏️ Quay lại sửa</button>
+            <button type="button" class="btn btn-danger" id="btn-discard">🗑 Huỷ danh sách, ghi lại từ đầu</button>
+            <button type="button" class="btn btn-danger" id="btn-undo-send" style="display: none;">⏪ Thu hồi khỏi nhóm chat (Undo)</button>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="btn btn-primary" id="btn-send">📤 Gửi danh sách vào nhóm chat</button>
+            <button type="button" class="btn" id="btn-reset-end">🔄 Reset về đầu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GHI CHÚ ẨN DÀNH RIÊNG CHO ĐIỀU PHỐI VIÊN (PROTOTYPE ANNOTATION) -->
+    <div class="facilitator-drawer">
+      <button type="button" class="facilitator-toggle" id="btn-toggle-annot">
+        [Chỉ dành cho Điều phối viên nhóm: Bấm ẩn/hiện Prototype Annotation — Option A]
+      </button>
+      <div class="facilitator-panel" id="annot-panel">
+        <h4>THÔNG TIN KIỂM THỬ: OPTION A (USER-LED + AI SUGGEST-ON-DEMAND)</h4>
+        <strong>Kỳ vọng hành vi của Tester (We expect the tester to):</strong>
+        <ul>
+          <li>Đọc bản chép lời rồi tự gõ 3 việc (khung slide – Tuấn; giao diện demo – Lan; số liệu 50 form) vào bảng trống.</li>
+          <li>Tự phát hiện, hoặc bấm “Tìm câu gốc” để phát hiện, hạn của Lan đã đổi từ 15:00 sang 20:00 Chủ Nhật.</li>
+          <li>Với việc số liệu, chọn “Chưa chốt — Cần hỏi lại nhóm” hoặc để trống hạn thay vì tự gán bừa cho Hà/Tuấn.</li>
+        </ul>
+        <strong>Điểm nóng cần quan sát (Watch for):</strong>
+        <ul>
+          <li>Tester có bấm “Tìm câu gốc” lần nào không, hay gõ hết từ trí nhớ? Bấm ở dòng nào?</li>
+          <li>Tester có bỏ sót việc số liệu (việc nói lấp lửng) khi phải tự ghi không?</li>
+          <li>Tester có chần chừ ở bảng trống (không biết bắt đầu) hoặc than tốn công gõ không?</li>
+          <li>Ở màn 3, tester có để ý dòng thiếu người/hạn trước khi gửi, có dùng “Quay lại sửa” hay “Thu hồi” không?</li>
+        </ul>
+        <strong>Những thứ CẤM giải thích mớm lời (Do not explain):</strong>
+        <ul>
+          <li>Không nói AI có thể tìm câu gốc, không chỉ vào nút “Tìm câu gốc”.</li>
+          <li>Không nhắc có 3 việc, không nhắc giờ của Lan đã đổi.</li>
+          <li>Không giải thích lựa chọn “Chưa chốt — Cần hỏi lại nhóm” hay nút Thu hồi.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <script src="../shared/fixture.js"></script>
+  <script>
+    (function () {
+      var shared = window.LAB19_SHARED;
+
+      // Canned AI: chỉ tìm câu gốc khớp với tên việc người dùng đã gõ. KHÔNG trả về người hay hạn.
+      var EVIDENCE_RULES = [
+        {
+          keys: ["slide", "mo dau", "ly thuyet", "khung"],
+          ids: ["t1", "t2"],
+          note: ""
+        },
+        {
+          keys: ["giao dien", "demo", "thiet ke"],
+          ids: ["t3", "t4", "t5"],
+          note: "Đoạn này có 2 mốc giờ khác nhau. AI không chọn hạn giúp bạn: hãy đọc kỹ rồi tự quyết."
+        },
+        {
+          keys: ["so lieu", "khao sat", "form", "bieu do", "tong hop"],
+          ids: ["t6", "t7", "t8"],
+          note: "Cuộc họp nhắc tới hơn 1 người và chưa nói hạn cụ thể. AI không chọn người hay hạn giúp bạn."
+        }
+      ];
+
+      function emptyRow() {
+        return { task: "", owner: "", deadline: "", suggestion: null, pinnedIds: [] };
+      }
+
+      var rows, isSent, isRevoked;
+
+      function initState() {
+        rows = [emptyRow(), emptyRow(), emptyRow()];
+        isSent = false;
+        isRevoked = false;
+      }
+
+      function normalize(str) {
+        return (str || "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[̀-ͯ]/g, "")
+          .replace(/đ/g, "d");
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function lineById(id) {
+        return shared.transcript.filter(function (l) { return l.id === id; })[0];
+      }
+
+      function quoteHtml(ids) {
+        return ids
+          .map(function (id) {
+            var l = lineById(id);
+            return '<div class="quote">[' + l.time + "] <strong>" + escapeHtml(l.speaker) + ":</strong> “" + escapeHtml(l.text) + "”</div>";
+          })
+          .join("");
+      }
+
+      function setStep(step) {
+        ["screen-1", "screen-2", "screen-3"].forEach(function (id, i) {
+          document.getElementById(id).style.display = step === i + 1 ? "block" : "none";
+        });
+        document.querySelectorAll("#stepper .step-chip").forEach(function (chip) {
+          var s = Number(chip.getAttribute("data-step"));
+          chip.classList.remove("active", "done");
+          if (s === step) chip.classList.add("active");
+          else if (s < step) chip.classList.add("done");
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderScreen1() {
+        shared.renderCommonContext(document.getElementById("screen-1"), {
+          optionBadge: "Option A · Mức tự trị thấp (User-Led)",
+          expectationText:
+            "Bạn tự ghi danh sách việc. AI KHÔNG tự điền gì và KHÔNG chọn người hay hạn; chỉ khi bạn bấm “Tìm câu gốc” ở một dòng, AI mới tìm câu nói trong cuộc họp liên quan để bạn tự đối chiếu. Không có gì được gửi cho nhóm cho tới khi bạn bấm Gửi.",
+          ctaLabel: "Bắt đầu tự ghi danh sách việc →",
+          onStart: function () {
+            renderRows();
+            setStep(2);
+          }
+        });
+      }
+
+      function renderSideTranscript() {
+        var hl = [];
+        rows.forEach(function (r) {
+          if (r.suggestion && r.suggestion.ids) hl = hl.concat(r.suggestion.ids);
+          hl = hl.concat(r.pinnedIds);
+        });
+        document.getElementById("side-transcript").innerHTML = shared.transcript
+          .map(function (line) {
+            var cls = hl.indexOf(line.id) !== -1 ? " highlighted" : "";
+            return (
+              '<div class="transcript-line' + cls + '"><span class="transcript-time">[' + line.time + "]</span> <strong>" +
+              escapeHtml(line.speaker) + ":</strong> “" + escapeHtml(line.text) + "”</div>"
+            );
+          })
+          .join("");
+      }
+
+      function ownerOptions(selected) {
+        var opts = ['<option value="">— Chọn người —</option>'];
+        shared.members.forEach(function (m) {
+          opts.push('<option value="' + escapeHtml(m) + '"' + (m === selected ? " selected" : "") + ">" + escapeHtml(m) + "</option>");
+        });
+        return opts.join("");
+      }
+
+      function renderRows() {
+        var list = document.getElementById("row-list");
+        list.innerHTML = rows
+          .map(function (r, i) {
+            var sug = "";
+            if (r.suggestion) {
+              if (r.suggestion.message) {
+                sug = '<div class="suggest-box">' + escapeHtml(r.suggestion.message) +
+                  '<div class="suggest-actions"><button type="button" class="btn btn-sm" data-act="dismiss" data-idx="' + i + '">Đóng</button></div></div>';
+              } else {
+                sug =
+                  '<div class="suggest-box"><strong>AI tìm thấy các câu này trong cuộc họp:</strong>' +
+                  quoteHtml(r.suggestion.ids) +
+                  (r.suggestion.note ? '<div class="suggest-note">⚠️ ' + escapeHtml(r.suggestion.note) + "</div>" : "") +
+                  '<div class="suggest-actions">' +
+                  '<button type="button" class="btn btn-sm btn-primary" data-act="pin" data-idx="' + i + '">📌 Ghim câu gốc vào dòng này</button>' +
+                  '<button type="button" class="btn btn-sm" data-act="dismiss" data-idx="' + i + '">Bỏ qua</button>' +
+                  "</div></div>";
+              }
+            }
+            var pinned = "";
+            if (r.pinnedIds.length) {
+              pinned =
+                '<div class="pinned-quote"><strong>📌 Câu gốc đã ghim:</strong>' + quoteHtml(r.pinnedIds) +
+                '<div class="suggest-actions"><button type="button" class="btn btn-sm" data-act="unpin" data-idx="' + i + '">Gỡ câu gốc</button></div></div>';
+            }
+            return (
+              '<div class="row-card">' +
+              '<div class="row-head"><strong>Dòng ' + (i + 1) + "</strong>" +
+              '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+              '<button type="button" class="btn btn-sm" data-act="suggest" data-idx="' + i + '">🔍 Tìm câu gốc</button>' +
+              '<button type="button" class="btn btn-sm btn-danger" data-act="remove" data-idx="' + i + '">Xoá dòng</button>' +
+              "</div></div>" +
+              '<div class="field-grid">' +
+              '<div><label class="field-label">Việc cần làm</label><input type="text" data-field="task" data-idx="' + i +
+              '" placeholder="VD: Làm phần …" value="' + escapeHtml(r.task) + '" /></div>' +
+              '<div><label class="field-label">Người phụ trách</label><select data-field="owner" data-idx="' + i + '">' +
+              ownerOptions(r.owner) + "</select></div>" +
+              '<div><label class="field-label">Hạn</label><input type="text" data-field="deadline" data-idx="' + i +
+              '" placeholder="VD: Thứ …, …:00" value="' + escapeHtml(r.deadline) + '" /></div>' +
+              "</div>" + sug + pinned + "</div>"
+            );
+          })
+          .join("");
+        renderSideTranscript();
+      }
+
+      function findEvidence(task) {
+        var t = normalize(task);
+        for (var i = 0; i < EVIDENCE_RULES.length; i++) {
+          var rule = EVIDENCE_RULES[i];
+          for (var k = 0; k < rule.keys.length; k++) {
+            if (t.indexOf(rule.keys[k]) !== -1) return { ids: rule.ids, note: rule.note };
+          }
+        }
+        return null;
+      }
+
+      document.getElementById("row-list").addEventListener("input", function (e) {
+        var idx = e.target.getAttribute("data-idx");
+        var field = e.target.getAttribute("data-field");
+        if (idx === null || !field) return;
+        rows[Number(idx)][field] = e.target.value;
+      });
+
+      document.getElementById("row-list").addEventListener("change", function (e) {
+        var idx = e.target.getAttribute("data-idx");
+        var field = e.target.getAttribute("data-field");
+        if (idx === null || !field) return;
+        rows[Number(idx)][field] = e.target.value;
+      });
+
+      document.getElementById("row-list").addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-act]");
+        if (!btn) return;
+        var i = Number(btn.getAttribute("data-idx"));
+        var act = btn.getAttribute("data-act");
+        var r = rows[i];
+        if (act === "suggest") {
+          if (!r.task.trim()) {
+            r.suggestion = { message: "Hãy gõ tên việc ở ô “Việc cần làm” trước. AI chỉ tìm câu gốc cho việc bạn đã ghi." };
+          } else {
+            var found = findEvidence(r.task);
+            r.suggestion = found
+              ? found
+              : { message: "AI không tìm thấy câu nào trong cuộc họp khớp với “" + r.task + "”. Bạn thử gõ cách khác, hoặc tự đọc bản chép lời bên phải." };
+          }
+        } else if (act === "pin") {
+          r.pinnedIds = r.suggestion.ids.slice();
+          r.suggestion = null;
+        } else if (act === "dismiss") {
+          r.suggestion = null;
+        } else if (act === "unpin") {
+          r.pinnedIds = [];
+        } else if (act === "remove") {
+          rows.splice(i, 1);
+          if (!rows.length) rows.push(emptyRow());
+        }
+        renderRows();
+      });
+
+      document.getElementById("btn-add-row").addEventListener("click", function () {
+        rows.push(emptyRow());
+        renderRows();
+      });
+
+      document.getElementById("btn-back-s1").addEventListener("click", function () {
+        setStep(1);
+      });
+
+      document.getElementById("btn-preview").addEventListener("click", function () {
+        var msg = document.getElementById("validation-msg");
+        var filled = rows.filter(function (r) { return r.task.trim(); });
+        if (!filled.length) {
+          msg.textContent = "Danh sách đang trống. Hãy ghi ít nhất 1 việc trước khi xem lại.";
+          msg.classList.add("show");
+          return;
+        }
+        msg.classList.remove("show");
+        isSent = false;
+        isRevoked = false;
+        renderResult();
+        setStep(3);
+      });
+
+      function renderResult() {
+        var filled = rows.filter(function (r) { return r.task.trim(); });
+        document.getElementById("result-board").innerHTML = filled
+          .map(function (r, i) {
+            var owner = r.owner ? escapeHtml(r.owner) : '<span class="missing">Chưa có người</span>';
+            var deadline = r.deadline.trim() ? escapeHtml(r.deadline) : '<span class="missing">Chưa có hạn</span>';
+            var src = r.pinnedIds.length
+              ? '<div class="src">📌 Câu gốc: ' +
+                r.pinnedIds.map(function (id) { var l = lineById(id); return "[" + l.time + "] " + escapeHtml(l.speaker) + ": “" + escapeHtml(l.text) + "”"; }).join(" · ") +
+                "</div>"
+              : '<div class="src">Không ghim câu gốc</div>';
+            return '<div class="result-row"><strong>' + (i + 1) + ". " + escapeHtml(r.task) + "</strong> — " + owner + " — " + deadline + src + "</div>";
+          })
+          .join("");
+
+        var banner = document.getElementById("status-banner");
+        var pill = document.getElementById("status-pill");
+        var sendBtn = document.getElementById("btn-send");
+        var undoBtn = document.getElementById("btn-undo-send");
+        if (isSent) {
+          banner.className = "status-banner sent";
+          banner.innerHTML = "<strong>Đã gửi danh sách vào nhóm chat 4 người (mô phỏng).</strong> Nếu thấy sai, bạn có thể thu hồi.";
+          pill.textContent = "Màn hình 3/3 · Đã gửi nhóm";
+          pill.className = "pill pill-ok";
+          sendBtn.style.display = "none";
+          undoBtn.style.display = "";
+        } else if (isRevoked) {
+          banner.className = "status-banner revoked";
+          banner.innerHTML = "<strong>Đã thu hồi khỏi nhóm chat.</strong> Danh sách vẫn được giữ nguyên ở đây, bạn có thể sửa rồi gửi lại.";
+          pill.textContent = "Màn hình 3/3 · Đã thu hồi — chưa gửi";
+          pill.className = "pill pill-warn";
+          sendBtn.style.display = "";
+          undoBtn.style.display = "none";
+        } else {
+          banner.className = "status-banner draft";
+          banner.innerHTML = "Đây là bản xem trước. <strong>Chưa gửi cho ai.</strong> Kiểm tra lại từng dòng trước khi gửi.";
+          pill.textContent = "Màn hình 3/3 · Bản xem trước — chưa gửi";
+          pill.className = "pill pill-neutral";
+          sendBtn.style.display = "";
+          undoBtn.style.display = "none";
+        }
+      }
+
+      document.getElementById("btn-send").addEventListener("click", function () {
+        isSent = true;
+        isRevoked = false;
+        renderResult();
+      });
+
+      document.getElementById("btn-undo-send").addEventListener("click", function () {
+        isSent = false;
+        isRevoked = true;
+        renderResult();
+      });
+
+      document.getElementById("btn-edit-again").addEventListener("click", function () {
+        renderRows();
+        setStep(2);
+      });
+
+      document.getElementById("btn-discard").addEventListener("click", function () {
+        rows = [emptyRow(), emptyRow(), emptyRow()];
+        isSent = false;
+        isRevoked = false;
+        renderRows();
+        setStep(2);
+      });
+
+      function fullReset() {
+        initState();
+        document.getElementById("validation-msg").classList.remove("show");
+        renderScreen1();
+        setStep(1);
+      }
+
+      document.getElementById("btn-reset-end").addEventListener("click", fullReset);
+      document.getElementById("btn-global-reset").addEventListener("click", fullReset);
+      document.getElementById("btn-toggle-annot").addEventListener("click", function () {
+        document.getElementById("annot-panel").classList.toggle("open");
+      });
+
+      initState();
+      renderScreen1();
+      setStep(1);
+    })();
+  </script>
+</body>
+</html>
