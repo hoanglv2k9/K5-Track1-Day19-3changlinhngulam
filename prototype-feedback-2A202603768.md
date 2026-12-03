@@ -1,7 +1,7 @@
 # Prototype Feedback Note – Nguyễn Quang Huy (2A202603768)
 
-- Họ tên người phỏng vấn: Nguyễn Quang Huy
-- Tester / Bối cảnh: P3 / 
+- **Họ tên người phỏng vấn**: Nguyễn Quang Huy
+- **Tester / Bối cảnh:** `P3` (người đã phỏng vấn ở Ngày 17 - họp nhóm 4 người trên Google Meet, từng gặp sự cố tin nhắn chia việc trên Zalo bị trôi dẫn đến hiểu nhầm phần số liệu) · Thứ tự trải nghiệm: `C → A → B`
 
 ---
 
