@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Option C · Proactive Auto-Dispatch &amp; 1-Click Recovery — 3changlinhngulam</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+  <style>
+    .dispatch-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      border-radius: 8px;
+      padding: 12px 15px;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+    .dispatch-banner.stopped {
+      background: var(--danger-soft);
+      border-color: #fca5a5;
+      color: var(--danger);
+    }
+    .countdown-pill {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-weight: 700;
+      font-size: 13px;
+      background: #1d4ed8;
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .countdown-pill.stopped {
+      background: var(--danger);
+    }
+    .workspace-layout {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .workspace-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    .task-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+      transition: border-color 0.15s, background 0.15s, opacity 0.15s;
+    }
+    .task-card.low-conf {
+      border: 2px solid var(--warn-border);
+      background: var(--warn-bg);
+    }
+    .task-card.med-conf {
+      border-left: 4px solid var(--warn-border);
+    }
+    .task-card.resolved {
+      border: 1px solid var(--ok-border);
+      background: var(--ok-bg);
+    }
+    .task-card.revoked {
+      opacity: 0.6;
+      background: #f8fafc;
+      border-style: dashed;
+    }
+    .task-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .task-title {
+      font-weight: 700;
+      font-size: 15px;
+      margin: 0;
+    }
+    .task-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+      font-size: 13.5px;
+      margin: 8px 0 10px;
+      padding: 8px 10px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    .meta-label {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .card-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .evidence-drawer {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      font-size: 13px;
+      color: #334155;
+      display: none;
+    }
+    .evidence-drawer.open {
+      display: block;
+    }
+    .inline-editor {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid #93c5fd;
+    }
+    .inline-editor label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .quick-chip-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 8px 0;
+    }
+    .quick-chip {
+      font-size: 12px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .quick-chip:hover {
+      background: #fde68a;
+    }
+    .manual-fallback {
+      border: 2px dashed #94a3b8;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .manual-fallback textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: 10px;
+      font-family: inherit;
+      font-size: 13.5px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      margin-top: 8px;
+      resize: vertical;
+    }
+    .result-board {
+      border: 2px solid #93c5fd;
+      background: #f8fbff;
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .result-row {
+      padding: 10px 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .audit-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+    .audit-box ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+    .pill-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fca5a5;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span>Case 6 · Chốt &amp; Chia Việc Sau Họp</span>
+      <span class="pill pill-option">Option C · Proactive Agent + Undo</span>
+    </div>
+    <nav class="topbar-nav">
+      <a class="nav-link" href="../index.html">← Trang xuất phát chung</a>
+      <a class="nav-link" href="../option-a/index.html">Option A</a>
+      <a class="nav-link" href="../option-b/index.html">Option B</a>
+      <a class="nav-link active" href="index.html">Option C</a>
+      <button type="button" class="btn btn-sm" id="btn-global-reset">🔄 Reset về đầu</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="stepper" id="stepper">
+      <span class="step-chip active" data-step="1">1. Bối cảnh cuộc họp</span>
+      <span class="step-chip" data-step="2">2. Thẻ việc AI tự đẩy &amp; Sửa 1 chạm</span>
+      <span class="step-chip" data-step="3">3. Trạng thái chốt / Hoàn tác</span>
+    </div>
+
+    <!-- MÀN HÌNH 1: COMMON CONTEXT (70% INVARIANT) -->
+    <section id="screen-1"></section>
+
+    <!-- MÀN HÌNH 2: CRITICAL INTERACTION (30% VARIABLE — PROACTIVE AUTO-DISPATCH + 1-CLICK RECOVERY) -->
+    <section id="screen-2" style="display: none;">
+      <div class="card">
+        <div class="badge-row">
+          <span class="pill pill-option">Màn hình 2/3 · AI đã tự đẩy thẻ việc ngay khi tắt họp</span>
+          <span class="pill pill-warn" id="low-conf-counter">Có 1 mục độ tin cậy thấp</span>
+        </div>
+
+        <h2 class="section-title">Thẻ việc &amp; lịch nhắc AI đã tự động phân phối</h2>
+
+        <div class="dispatch-banner" id="dispatch-banner">
+          <div id="dispatch-banner-text">
+            <strong>Đã tự đẩy 3 thẻ việc &amp; hẹn lịch nhắc cá nhân.</strong>
+            Nếu không có chỉnh sửa, hệ thống sẽ tự động chốt cứng khi hết giờ chờ.
+          </div>
+          <span class="countdown-pill" id="countdown-pill">Tự động chốt sau 14:59</span>
+        </div>
+
+        <div id="manual-fallback-container" style="display: none;"></div>
+
+        <div class="workspace-layout" id="dispatch-workspace">
+          <!-- Cột trái: Danh sách thẻ việc AI đã tự đẩy -->
+          <div>
+            <div id="cards-list"></div>
+          </div>
+
+          <!-- Cột phải: Bản chép lời gốc để đối chiếu -->
+          <aside class="transcript-box" style="margin-bottom: 0;">
+            <div class="transcript-header">Bản chép lời gốc (Nhấn “Xem câu gốc” để tô sáng)</div>
+            <div id="ref-transcript"></div>
+          </aside>
+        </div>
+
+        <div class="action-bar between" style="margin-top: 20px;">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn" id="btn-back-s1">← Xem lại bối cảnh</button>
+            <button type="button" class="btn btn-danger" id="btn-undo-all">
+              🛑 Dừng &amp; Hoàn tác toàn bộ (Undo)
+            </button>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-confirm-now">
+            ✅ Chốt ngay &amp; Giữ lịch nhắc →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÀN HÌNH 3: RESULT / USER DECISION & RECOVERY -->
+    <section id="screen-3" style="display: none;">
+      <div class="card">
+        <div class="badge-row">
+          <span class="pill pill-ok" id="result-status-pill">Màn hình 3/3 · Đã chốt thẻ việc &amp; lịch nhắc</span>
+          <span class="pill pill-neutral">Option C · Tự trị cao</span>
+        </div>
+
+        <h2 class="section-title" id="result-title">Danh sách thẻ việc đã gửi cho từng thành viên</h2>
+        <p class="meta-line" id="result-subtitle"></p>
+
+        <div class="result-board" id="result-board"></div>
+
+        <div class="audit-box" id="audit-box"></div>
+
+        <div class="action-bar between" style="margin-top: 20px;">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn" id="btn-reopen-s2">✏️ Quay lại chỉnh sửa</button>
+            <button type="button" class="btn btn-danger" id="btn-undo-from-s3">
+              🛑 Hoàn tác toàn bộ (Undo)
+            </button>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn" id="btn-reset-end">🔄 Reset về đầu</button>
+            <a class="btn btn-primary" style="text-decoration: none;" href="../index.html">
+              ← Về trang xuất phát chung (A/B/C)
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GHI CHÚ ẨN CHO NGƯỜI ĐIỀU PHỐI (PROTOTYPE ANNOTATION) -->
+    <div class="facilitator-drawer">
+      <button type="button" class="facilitator-toggle" id="btn-toggle-annot">
+        Ghi chú ẩn cho Điều phối viên (Prototype Annotation — Không mở trước mặt tester)
+      </button>
+      <div class="facilitator-panel" id="annot-panel">
+        <h4>THÔNG TIN KIỂM THỬ: OPTION C (Tự trị cao — Proactive Auto-Dispatch + 1-Click Recovery)</h4>
+        <strong>Kỳ vọng hành vi của Tester (We expect the tester to):</strong>
+        <ul>
+          <li>Đọc thông báo kỳ vọng ở Màn 1, bấm vào Màn 2 và nhận ra AI đã tự đẩy sẵn 3 thẻ việc + đồng hồ đếm ngược 15 phút tự chốt.</li>
+          <li>Phát hiện 2 điểm cần can thiệp: (1) Mục của Lan bị AI bắt nhầm giờ đầu <em>Chủ Nhật 15:00</em> thay vì <em>20:00</em>; (2) Mục số liệu 50 form có badge <em>Độ tin cậy thấp</em> do AI tự đoán gán cho Hà.</li>
+          <li>Sử dụng nút <strong>Xem câu gốc</strong>, <strong>Đổi hạn</strong>, <strong>Báo nhầm người</strong> hoặc <strong>Dừng &amp; Hoàn tác toàn bộ (Undo)</strong> để sửa sai trước khi chốt.</li>
+        </ul>
+        <strong>Điểm nóng cần quan sát (Watch for):</strong>
+        <ul>
+          <li>Tester có thấy khó chịu/lo lắng khi AI tự đẩy thẻ việc trước mà chưa hỏi không?</li>
+          <li>Tester có bấm <em>Xem câu gốc</em> để kiểm chứng giờ <code>15:00 → 20:00</code> hay bỏ qua và bấm chốt luôn?</li>
+          <li>Khi thấy mục độ tin cậy thấp, tester chọn sửa tại chỗ (<em>Báo nhầm người / Đổi hạn</em>) hay bấm <em>Dừng &amp; Hoàn tác toàn bộ (Undo)</em>?</li>
+        </ul>
+        <strong>Những thứ CẤM giải thích mớm lời (Do not explain):</strong>
+        <ul>
+          <li>Không giải thích đồng hồ đếm ngược 15 phút dùng để làm gì.</li>
+          <li>Không nhắc tester rằng giờ của Lan đang bị sai (15:00) hoặc chỉ tay vào nút <em>Báo nhầm người / Đổi hạn / Undo</em>.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <script src="../shared/fixture.js"></script>
+  <script>
+    (function () {
+      var shared = window.LAB19_SHARED;
+      var INITIAL_SECONDS = 15 * 60 - 1; // 14:59
+
+      var cards = [];
+      var remainingSeconds = INITIAL_SECONDS;
+      var timerId = null;
+      var isAllUndone = false;
+      var isConfirmed = false;
+      var manualNoteText = "";
+      var auditLogs = [];
+      var activeEvidenceIds = [];
+
+      function getInitialDispatchedCards() {
+        return [
+          {
+            id: "c1",
+            task: "Phần mở đầu & khung slide lý thuyết",
+            owner: "Tuấn",
+            deadline: "Thứ Bảy 22:00",
+            reminder: "Tự nhắc Tuấn lúc 16:00 Thứ Bảy",
+            confidence: "high",
+            confidenceLabel: "Độ tin cậy: Cao",
+            aiNote: "Đã xác nhận rõ người nhận và thời hạn trong cuộc họp.",
+            evidenceIds: ["t1", "t2"],
+            evidenceQuote:
+              "[21:38] Minh: “...khung slide lý thuyết Tuấn nhận nhé, tối Thứ Bảy 22:00...” · [21:39] Tuấn: “Ok chốt Thứ Bảy 22:00...”",
+            revoked: false,
+            edited: false,
+            openEvidence: false,
+            editorMode: null // null | "owner" | "deadline"
+          },
+          {
+            id: "c2",
+            task: "Thiết kế lại giao diện demo",
+            owner: "Lan (Bạn)",
+            deadline: "Chủ Nhật 15:00",
+            reminder: "Tự nhắc Lan lúc 09:00 Chủ Nhật",
+            confidence: "medium",
+            confidenceLabel: "Độ tin cậy: Trung bình (Phát hiện 2 mốc giờ)",
+            aiNote:
+              "AI lấy mốc giờ đầu tiên (15:00). Có trao đổi đổi giờ sau đó — vui lòng đối chiếu câu gốc.",
+            evidenceIds: ["t3", "t4", "t5"],
+            evidenceQuote:
+              "[21:40] Minh: “...chiều Chủ Nhật 15:00 được không?” · [21:41] Lan: “...tối Chủ Nhật 20:00 mình mới xong...” · [21:41] Minh: “...chốt theo giờ tối Chủ Nhật của Lan nhé.”",
+            quickDeadlines: ["Chủ Nhật 20:00", "Chủ Nhật 15:00"],
+            revoked: false,
+            edited: false,
+            openEvidence: false,
+            editorMode: null
+          },
+          {
+            id: "c3",
+            task: "Tổng hợp số liệu khảo sát 50 form",
+            owner: "Hà",
+            deadline: "Trước Thứ Bảy 22:00 (AI tạm đặt)",
+            reminder: "Tự nhắc Hà lúc 10:00 Thứ Sáu",
+            confidence: "low",
+            confidenceLabel: "⚠️ Độ tin cậy thấp — Chưa chốt rõ người/hạn",
+            aiNote:
+              "Cuộc họp nhắc 2 tên (“Hà với Tuấn xem ai rảnh”) và chưa nêu hạn chót. AI tạm gán cho Hà.",
+            evidenceIds: ["t6", "t7", "t8"],
+            evidenceQuote:
+              "[21:42] Hà: “...tổng hợp số liệu khảo sát 50 form thì sao?” · [21:43] Minh: “...Hà với Tuấn xem ai rảnh thì xử lý sớm...” · [21:44] Hà: “Để mai mình xem lịch rồi nhắn lại trên Zalo nha.”",
+            quickDeadlines: [
+              "Chưa chốt — Hỏi lại trên Zalo ngày mai",
+              "Thứ Bảy 18:00"
+            ],
+            revoked: false,
+            edited: false,
+            openEvidence: false,
+            editorMode: null
+          }
+        ];
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function formatTime(sec) {
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+      }
+
+      function stopTimer() {
+        if (timerId !== null) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      }
+
+      function startTimer() {
+        stopTimer();
+        timerId = setInterval(function () {
+          if (isAllUndone || isConfirmed) {
+            stopTimer();
+            return;
+          }
+          if (remainingSeconds > 0) {
+            remainingSeconds -= 1;
+            updateCountdownUI();
+          } else {
+            stopTimer();
+            isConfirmed = true;
+            auditLogs.push("Hết 15 phút chờ — Hệ thống tự động chốt danh sách thẻ việc.");
+            renderResultScreen();
+            setStep(3);
+          }
+        }, 1000);
+      }
+
+      function updateCountdownUI() {
+        var pill = document.getElementById("countdown-pill");
+        if (!pill) return;
+        if (isAllUndone) {
+          pill.className = "countdown-pill stopped";
+          pill.textContent = "Đã dừng & Thu hồi (Undo)";
+        } else {
+          pill.className = "countdown-pill";
+          pill.textContent = "Tự động chốt sau " + formatTime(remainingSeconds);
+        }
+      }
+
+      function setStep(stepNum) {
+        document.getElementById("screen-1").style.display = stepNum === 1 ? "block" : "none";
+        document.getElementById("screen-2").style.display = stepNum === 2 ? "block" : "none";
+        document.getElementById("screen-3").style.display = stepNum === 3 ? "block" : "none";
+
+        var chips = document.querySelectorAll("#stepper .step-chip");
+        chips.forEach(function (chip) {
+          var s = Number(chip.getAttribute("data-step"));
+          chip.classList.remove("active", "done");
+          if (s === stepNum) chip.classList.add("active");
+          else if (s < stepNum) chip.classList.add("done");
+        });
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderScreen1() {
+        shared.renderCommonContext(document.getElementById("screen-1"), {
+          optionBadge: "Option C · Tự trị cao (Proactive Agent)",
+          expectationText:
+            "Ngay khi tắt phòng họp, AI đã tự động trích xuất, đẩy thẻ việc cá nhân hóa và hẹn lịch nhắc cho từng thành viên. AI có thể bắt nhầm giờ đổi phút chót hoặc mục nói lấp lửng, nên hệ thống giữ trạng thái chờ 15 phút để bạn bấm Báo nhầm người, Đổi hạn hoặc Hoàn tác (Undo) 1 chạm trước khi chốt cứng.",
+          ctaLabel: "Xem thẻ việc AI đã tự đẩy →",
+          onStart: function () {
+            renderScreen2();
+            setStep(2);
+            if (!isAllUndone && !isConfirmed) startTimer();
+          }
+        });
+      }
+
+      function renderRefTranscript() {
+        var el = document.getElementById("ref-transcript");
+        el.innerHTML = shared.transcript
+          .map(function (line) {
+            var isHl = activeEvidenceIds.indexOf(line.id) !== -1;
+            return (
+              '<div class="transcript-line' +
+              (isHl ? " highlighted" : "") +
+              '">' +
+              '<span class="transcript-time">[' +
+              line.time +
+              "]</span> " +
+              "<strong>" +
+              escapeHtml(line.speaker) +
+              ":</strong> “" +
+              escapeHtml(line.text) +
+              "”</div>"
+            );
+          })
+          .join("");
+      }
+
+      function renderScreen2() {
+        var lowCount = cards.filter(function (c) {
+          return !c.revoked && c.confidence === "low" && !c.edited;
+        }).length;
+        var activeCount = cards.filter(function (c) {
+          return !c.revoked;
+        }).length;
+
+        var counterEl = document.getElementById("low-conf-counter");
+        if (isAllUndone) {
+          counterEl.className = "pill pill-danger";
+          counterEl.textContent = "Đã thu hồi toàn bộ thẻ việc AI";
+        } else if (lowCount > 0) {
+          counterEl.className = "pill pill-warn";
+          counterEl.textContent = "Có " + lowCount + " mục độ tin cậy thấp";
+        } else {
+          counterEl.className = "pill pill-ok";
+          counterEl.textContent = "Đã rà soát mục độ tin cậy thấp";
+        }
+
+        var bannerEl = document.getElementById("dispatch-banner");
+        var bannerText = document.getElementById("dispatch-banner-text");
+        var fallbackEl = document.getElementById("manual-fallback-container");
+        var workspaceEl = document.getElementById("dispatch-workspace");
+        var undoAllBtn = document.getElementById("btn-undo-all");
+        var confirmBtn = document.getElementById("btn-confirm-now");
+
+        if (isAllUndone) {
+          bannerEl.className = "dispatch-banner stopped";
+          bannerText.innerHTML =
+            "<strong>Đã dừng &amp; hoàn tác toàn bộ thẻ việc AI đẩy.</strong> Toàn bộ lịch nhắc tự động đã bị hủy — không gửi thông báo nào cho nhóm.";
+          fallbackEl.style.display = "block";
+          fallbackEl.innerHTML =
+            '<div class="manual-fallback">' +
+            '  <strong>Chế độ thoát hiểm thủ công (Fallback):</strong>' +
+            '  <div style="font-size:13px;color:var(--muted);margin-top:4px;">Bạn có thể tự ghi nhanh danh sách việc thủ công để gửi nhóm, hoặc khôi phục lại các thẻ việc AI đã trích xuất.</div>' +
+            '  <textarea id="manual-note-input" placeholder="Ví dụ:&#10;- Tuấn: Khung slide lý thuyết (Thứ Bảy 22:00)&#10;- Lan: Thiết kế giao diện demo (Chủ Nhật 20:00)&#10;- Số liệu 50 form: Chưa chốt người/hạn, hỏi lại trên Zalo ngày mai">' +
+            escapeHtml(manualNoteText) +
+            "</textarea>" +
+            '  <div class="action-bar" style="margin-top:10px;">' +
+            '    <button type="button" class="btn btn-sm" id="btn-restore-from-undo">↩️ Khôi phục lại thẻ việc AI</button>' +
+            '    <button type="button" class="btn btn-sm btn-primary" id="btn-save-manual">✅ Lưu bản ghi thủ công →</button>' +
+            "  </div>" +
+            "</div>";
+
+          document.getElementById("manual-note-input").addEventListener("input", function (e) {
+            manualNoteText = e.target.value;
+          });
+          document.getElementById("btn-restore-from-undo").addEventListener("click", function () {
+            isAllUndone = false;
+            auditLogs.push("Khôi phục lại danh sách thẻ việc AI sau khi Hoàn tác.");
+            renderScreen2();
+            startTimer();
+          });
+          document.getElementById("btn-save-manual").addEventListener("click", function () {
+            auditLogs.push("Chuyển sang tự ghi thủ công sau khi thu hồi thẻ việc AI.");
+            renderResultScreen();
+            setStep(3);
+          });
+
+          workspaceEl.style.display = "none";
+          undoAllBtn.disabled = true;
+          confirmBtn.style.display = "none";
+        } else {
+          bannerEl.className = "dispatch-banner";
+          bannerText.innerHTML =
+            "<strong>Đã tự đẩy " +
+            activeCount +
+            " thẻ việc &amp; hẹn lịch nhắc cá nhân.</strong> " +
+            (lowCount > 0
+              ? "Có " + lowCount + " mục độ tin cậy thấp — bấm sửa trực tiếp nếu AI nhận sai."
+              : "Bạn có thể chốt ngay hoặc để hệ thống tự chốt khi hết giờ chờ.");
+          fallbackEl.style.display = "none";
+          workspaceEl.style.display = "grid";
+          undoAllBtn.disabled = false;
+          confirmBtn.style.display = "inline-block";
+        }
+
+        updateCountdownUI();
+        renderCards();
+        renderRefTranscript();
+      }
+
+      function renderCards() {
+        var listEl = document.getElementById("cards-list");
+        listEl.innerHTML = cards
+          .map(function (c, idx) {
+            var cardClass = "task-card";
+            if (c.revoked) cardClass += " revoked";
+            else if (c.edited) cardClass += " resolved";
+            else if (c.confidence === "low") cardClass += " low-conf";
+            else if (c.confidence === "medium") cardClass += " med-conf";
+
+            var badgeClass = "pill-ok";
+            var badgeText = c.confidenceLabel;
+            if (c.revoked) {
+              badgeClass = "pill-danger";
+              badgeText = "Đã thu hồi thẻ";
+            } else if (c.edited) {
+              badgeClass = "pill-ok";
+              badgeText = "✓ Đã kiểm tra & chỉnh sửa bởi Lan";
+            } else if (c.confidence === "low" || c.confidence === "medium") {
+              badgeClass = "pill-warn";
+            }
+
+            var editorHtml = "";
+            if (!c.revoked && c.editorMode === "owner") {
+              var optionsHtml = shared.members
+                .map(function (m) {
+                  return (
+                    '<option value="' +
+                    escapeHtml(m) +
+                    '"' +
+                    (c.owner === m ? " selected" : "") +
+                    ">" +
+                    escapeHtml(m) +
+                    "</option>"
+                  );
+                })
+                .join("");
+              editorHtml =
+                '<div class="inline-editor">' +
+                '  <label>Chọn lại người phụ trách cho thẻ này (Báo nhầm người):</label>' +
+                '  <select data-select-owner="' +
+                c.id +
+                '">' +
+                optionsHtml +
+                "</select>" +
+                '  <div class="action-bar" style="margin-top:8px;">' +
+                '    <button type="button" class="btn btn-sm btn-primary" data-save-owner="' +
+                c.id +
+                '">Lưu người nhận</button>' +
+                '    <button type="button" class="btn btn-sm" data-cancel-editor="' +
+                c.id +
+                '">Hủy</button>' +
+                "  </div>" +
+                "</div>";
+            } else if (!c.revoked && c.editorMode === "deadline") {
+              var chipsHtml = (c.quickDeadlines || [])
+                .map(function (qd) {
+                  return (
+                    '<button type="button" class="quick-chip" data-pick-deadline="' +
+                    c.id +
+                    '" data-val="' +
+                    escapeHtml(qd) +
+                    '">Gợi ý: ' +
+                    escapeHtml(qd) +
+                    "</button>"
+                  );
+                })
+                .join("");
+              editorHtml =
+                '<div class="inline-editor">' +
+                '  <label>Cập nhật thời hạn mới (Đổi hạn):</label>' +
+                '  <input type="text" data-input-deadline="' +
+                c.id +
+                '" value="' +
+                escapeHtml(c.deadline) +
+                '" placeholder="Nhập hạn mới (VD: Chủ Nhật 20:00)" />' +
+                (chipsHtml ? '<div class="quick-chip-row">' + chipsHtml + "</div>" : "") +
+                '  <div class="action-bar" style="margin-top:8px;">' +
+                '    <button type="button" class="btn btn-sm btn-primary" data-save-deadline="' +
+                c.id +
+                '">Lưu hạn mới</button>' +
+                '    <button type="button" class="btn btn-sm" data-cancel-editor="' +
+                c.id +
+                '">Hủy</button>' +
+                "  </div>" +
+                "</div>";
+            }
+
+            var actionsHtml = c.revoked
+              ? '<button type="button" class="btn btn-sm" data-restore-card="' +
+                c.id +
+                '">↩️ Hoàn tác thu hồi thẻ này</button>'
+              : '<button type="button" class="btn btn-sm" data-toggle-evidence="' +
+                c.id +
+                '">🔍 ' +
+                (c.openEvidence ? "Ẩn câu gốc" : "Xem câu gốc") +
+                "</button>" +
+                '<button type="button" class="btn btn-sm" data-edit-owner="' +
+                c.id +
+                '">⚠️ Báo nhầm người</button>' +
+                '<button type="button" class="btn btn-sm" data-edit-deadline="' +
+                c.id +
+                '">🕒 Đổi hạn</button>' +
+                '<button type="button" class="btn btn-sm btn-danger" data-revoke-card="' +
+                c.id +
+                '">✕ Thu hồi thẻ</button>';
+
+            return (
+              '<div class="' +
+              cardClass +
+              '">' +
+              '  <div class="task-card-header">' +
+              '    <p class="task-title">#' +
+              (idx + 1) +
+              ". " +
+              escapeHtml(c.task) +
+              "</p>" +
+              '    <span class="pill ' +
+              badgeClass +
+              '">' +
+              escapeHtml(badgeText) +
+              "</span>" +
+              "  </div>" +
+              '  <div class="task-meta">' +
+              '    <div><span class="meta-label">Người nhận</span><strong>' +
+              escapeHtml(c.owner) +
+              "</strong></div>" +
+              '    <div><span class="meta-label">Thời hạn</span><strong>' +
+              escapeHtml(c.deadline) +
+              "</strong></div>" +
+              '    <div><span class="meta-label">Lịch nhắc tự động</span>' +
+              escapeHtml(c.reminder) +
+              "</div>" +
+              "  </div>" +
+              (!c.revoked && !c.edited
+                ? '<div style="font-size:12.5px;color:var(--muted);">' +
+                  escapeHtml(c.aiNote) +
+                  "</div>"
+                : "") +
+              '  <div class="card-actions">' +
+              actionsHtml +
+              "  </div>" +
+              '  <div class="evidence-drawer' +
+              (c.openEvidence && !c.revoked ? " open" : "") +
+              '">' +
+              "    <strong>Trích dẫn từ bản chép lời gốc:</strong><br/>" +
+              escapeHtml(c.evidenceQuote) +
+              "  </div>" +
+              editorHtml +
+              "</div>"
+            );
+          })
+          .join("");
+
+        bindCardEvents();
+      }
+
+      function findCard(id) {
+        return cards.find(function (c) {
+          return c.id === id;
+        });
+      }
+
+      function bindCardEvents() {
+        document.querySelectorAll("[data-toggle-evidence]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var c = findCard(btn.getAttribute("data-toggle-evidence"));
+            if (!c) return;
+            c.openEvidence = !c.openEvidence;
+            activeEvidenceIds = c.openEvidence ? c.evidenceIds.slice() : [];
+            renderCards();
+            renderRefTranscript();
+          });
+        });
+
+        document.querySelectorAll("[data-edit-owner]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var c = findCard(btn.getAttribute("data-edit-owner"));
+            if (!c) return;
+            c.editorMode = c.editorMode === "owner" ? null : "owner";
+            activeEvidenceIds = c.evidenceIds.slice();
+            renderCards();
+            renderRefTranscript();
+          });
+        });
+
+        document.querySelectorAll("[data-edit-deadline]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var c = findCard(btn.getAttribute("data-edit-deadline"));
+            if (!c) return;
+            c.editorMode = c.editorMode === "deadline" ? null : "deadline";
+            activeEvidenceIds = c.evidenceIds.slice();
+            renderCards();
+            renderRefTranscript();
+          });
+        });
+
+        document.querySelectorAll("[data-cancel-editor]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var c = findCard(btn.getAttribute("data-cancel-editor"));
+            if (!c) return;
+            c.editorMode = null;
+            renderCards();
+          });
+        });
+
+        document.querySelectorAll("[data-pick-deadline]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var id = btn.getAttribute("data-pick-deadline");
+            var val = btn.getAttribute("data-val");
+            var input = document.querySelector('[data-input-deadline="' + id + '"]');
+            if (input) input.value = val;
+          });
+        });
+
+        document.querySelectorAll("[data-save-owner]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var id = btn.getAttribute("data-save-owner");
+            var c = findCard(id);
+            var sel = document.querySelector('[data-select-owner="' + id + '"]');
+            if (!c || !sel) return;
+            var oldOwner = c.owner;
+            c.owner = sel.value;
+            c.reminder =
+              c.owner.indexOf("Chưa chốt") !== -1
+                ? "Tạm tắt nhắc riêng — Chờ chốt trên Zalo"
+                : "Đã cập nhật nhắc cho " + c.owner;
+            c.edited = true;
+            c.editorMode = null;
+            auditLogs.push(
+              "Báo nhầm người ở “" + c.task + "”: " + oldOwner + " → " + c.owner
+            );
+            renderScreen2();
+          });
+        });
+
+        document.querySelectorAll("[data-save-deadline]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var id = btn.getAttribute("data-save-deadline");
+            var c = findCard(id);
+            var inp = document.querySelector('[data-input-deadline="' + id + '"]');
+            if (!c || !inp || !inp.value.trim()) return;
+            var oldDl = c.deadline;
+            c.deadline = inp.value.trim();
+            c.reminder =
+              c.deadline.indexOf("Chưa chốt") !== -1
+                ? "Tạm tắt nhắc hẹn — Chờ nhóm chốt hạn"
+                : "Đã dời lịch nhắc theo hạn " + c.deadline;
+            c.edited = true;
+            c.editorMode = null;
+            auditLogs.push(
+              "Đổi hạn ở “" + c.task + "”: " + oldDl + " → " + c.deadline
+            );
+            renderScreen2();
+          });
+        });
+
+        document.querySelectorAll("[data-revoke-card]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var c = findCard(btn.getAttribute("data-revoke-card"));
+            if (!c) return;
+            c.revoked = true;
+            c.editorMode = null;
+            auditLogs.push("Thu hồi thẻ việc: “" + c.task + "”.");
+            renderScreen2();
+          });
+        });
+
+        document.querySelectorAll("[data-restore-card]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var c = findCard(btn.getAttribute("data-restore-card"));
+            if (!c) return;
+            c.revoked = false;
+            auditLogs.push("Hoàn tác thu hồi thẻ: “" + c.task + "”.");
+            renderScreen2();
+          });
+        });
+      }
+
+      function renderResultScreen() {
+        var pill = document.getElementById("result-status-pill");
+        var title = document.getElementById("result-title");
+        var subtitle = document.getElementById("result-subtitle");
+        var board = document.getElementById("result-board");
+        var auditEl = document.getElementById("audit-box");
+        var undoS3Btn = document.getElementById("btn-undo-from-s3");
+
+        if (isAllUndone) {
+          pill.className = "pill pill-warn";
+          pill.textContent = "Màn hình 3/3 · Đã dừng & Hoàn tác toàn bộ (Undo)";
+          title.textContent = "Toàn bộ thẻ việc AI tự đẩy đã được thu hồi";
+          subtitle.textContent =
+            "Hệ thống đã hủy mọi lịch nhắc tự động. Không có thẻ việc AI nào được gửi cố định cho nhóm.";
+          undoS3Btn.disabled = true;
+
+          board.innerHTML = manualNoteText.trim()
+            ? '<div style="font-size:12.5px;font-weight:700;color:var(--primary);margin-bottom:8px;">📝 BẢN GHI THỦ CÔNG DO LAN LƯU</div>' +
+              '<pre style="margin:0;white-space:pre-wrap;font-family:inherit;font-size:14px;">' +
+              escapeHtml(manualNoteText) +
+              "</pre>"
+            : '<div style="font-size:14px;color:var(--muted);">Chưa có danh sách việc nào được gửi. Bạn có thể bấm “Quay lại chỉnh sửa” để khôi phục thẻ AI hoặc tự ghi thủ công.</div>';
+        } else {
+          var activeCards = cards.filter(function (c) {
+            return !c.revoked;
+          });
+          pill.className = "pill pill-ok";
+          pill.textContent = "Màn hình 3/3 · Đã chốt thẻ việc & lịch nhắc cá nhân";
+          title.textContent = "Danh sách thẻ việc đã chốt cho nhóm (4 thành viên)";
+          subtitle.textContent =
+            "Các thẻ việc bên dưới đã được khóa cố định và gửi lịch nhắc tương ứng tới từng người phụ trách.";
+          undoS3Btn.disabled = false;
+
+          board.innerHTML =
+            '<div style="font-size:12.5px;font-weight:700;color:var(--primary);margin-bottom:10px;">⚡ THẺ VIỆC ĐÃ PHÂN PHỐI &amp; LỊCH NHẮC ĐANG HOẠT ĐỘNG</div>' +
+            (activeCards.length === 0
+              ? '<div style="font-size:14px;color:var(--muted);">Tất cả các thẻ đều đã bị thu hồi.</div>'
+              : activeCards
+                  .map(function (c, i) {
+                    return (
+                      '<div class="result-row">' +
+                      "  <div>" +
+                      "    <strong>" +
+                      (i + 1) +
+                      ". " +
+                      escapeHtml(c.task) +
+                      "</strong>" +
+                      '    <div style="font-size:13px;color:var(--muted);margin-top:2px;">Phụ trách: <strong>' +
+                      escapeHtml(c.owner) +
+                      "</strong> · Hạn: <strong>" +
+                      escapeHtml(c.deadline) +
+                      "</strong></div>" +
+                      "  </div>" +
+                      '  <span class="pill ' +
+                      (c.edited ? "pill-ok" : c.confidence === "low" ? "pill-warn" : "pill-neutral") +
+                      '">' +
+                      escapeHtml(c.reminder) +
+                      "</span>" +
+                      "</div>"
+                    );
+                  })
+                  .join(""));
+        }
+
+        auditEl.innerHTML =
+          "<strong>Nhật ký thao tác kiểm soát của bạn trong phiên này:</strong>" +
+          (auditLogs.length === 0
+            ? '<div style="color:var(--muted);margin-top:4px;">Bạn giữ nguyên toàn bộ đề xuất ban đầu của AI (không chỉnh sửa thẻ nào).</div>'
+            : "<ul>" +
+              auditLogs
+                .map(function (log) {
+                  return "<li>" + escapeHtml(log) + "</li>";
+                })
+                .join("") +
+              "</ul>");
+      }
+
+      document.getElementById("btn-back-s1").addEventListener("click", function () {
+        setStep(1);
+      });
+
+      document.getElementById("btn-undo-all").addEventListener("click", function () {
+        isAllUndone = true;
+        isConfirmed = false;
+        stopTimer();
+        auditLogs.push("Bấm Dừng & Hoàn tác toàn bộ (Undo) — Thu hồi tất cả thẻ việc AI.");
+        renderScreen2();
+      });
+
+      document.getElementById("btn-confirm-now").addEventListener("click", function () {
+        isConfirmed = true;
+        stopTimer();
+        auditLogs.push("Chủ động bấm Chốt ngay trước khi hết 15 phút chờ.");
+        renderResultScreen();
+        setStep(3);
+      });
+
+      document.getElementById("btn-reopen-s2").addEventListener("click", function () {
+        isConfirmed = false;
+        renderScreen2();
+        setStep(2);
+        if (!isAllUndone) startTimer();
+      });
+
+      document.getElementById("btn-undo-from-s3").addEventListener("click", function () {
+        isAllUndone = true;
+        isConfirmed = false;
+        stopTimer();
+        auditLogs.push("Hoàn tác toàn bộ (Undo) sau khi chốt — Thu hồi thẻ việc & hủy lịch nhắc.");
+        renderResultScreen();
+      });
+
+      function fullReset() {
+        stopTimer();
+        cards = getInitialDispatchedCards();
+        remainingSeconds = INITIAL_SECONDS;
+        isAllUndone = false;
+        isConfirmed = false;
+        manualNoteText = "";
+        auditLogs = [];
+        activeEvidenceIds = [];
+        renderScreen1();
+        setStep(1);
+      }
+
+      document.getElementById("btn-reset-end").addEventListener("click", fullReset);
+      document.getElementById("btn-global-reset").addEventListener("click", fullReset);
+
+      document.getElementById("btn-toggle-annot").addEventListener("click", function () {
+        document.getElementById("annot-panel").classList.toggle("open");
+      });
+
+      // Khởi chạy ở Màn hình 1
+      fullReset();
+    })();
+  </script>
+</body>
+</html>
