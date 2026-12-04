@@ -65,8 +65,8 @@
 | **Key Trade-off** | TODO | TODO | TODO | TODO |
 
 ### 5.2 Quyết định Next Change & Ẩn số còn lại
-- **Đúng MỘT Next Change duy nhất cho vòng tiếp theo:** TODO
-- **Dữ kiện thực tế từ 3 phiên test dẫn tới quyết định này:** TODO
+- **Đúng MỘT Next Change duy nhất cho vòng tiếp theo:** Giữ cơ chế AI tự điền sẵn thẻ việc của **Option C** để giảm công nhập tay, nhưng **chặn tự động chốt/gửi nhắc ở riêng các thẻ có độ tin cậy thấp hoặc xung đột giờ** (kết hợp điểm an toàn của **Option B**): cho phép bấm chip gợi ý giờ là áp dụng ngay 1 chạm (không đánh dấu “đã sửa” nếu chưa đổi giá trị), đồng thời hiển thị nổi bật thao tác đổi người phụ trách hoặc chuyển thẻ mập mờ sang trạng thái *“Chờ hỏi lại nhóm”* thay vì buộc xóa hẳn thẻ.
+- **Dữ kiện thực tế từ 3 phiên test dẫn tới quyết định này:** (1) **0/3 tester chọn Option A** vì trở ngại nhập liệu thủ công (P1 lúng túng cần 2 lần trợ giúp, P2 ngại gõ tay bỏ trống tên dòng cuối, P3 mất nhiều thời gian gõ tay và điền nhầm người/giờ); (2) **2/3 chọn Option C (P2, P3)** và **1/3 chọn Option B (P1)** nhưng cả 3 đều đọc đối chiếu câu gốc kỹ và lo ngại/vướng lỗi ở chỗ AI đoán sai (P1 vẫn phải sửa đề xuất của AI ở C và muốn duyệt trước khi gửi; P2 lấn cấn xử lý khi gán nhầm tên; P3 trượt lưu giờ `15:00` ở bước đổi hạn 2 chạm và phải thu hồi xóa luôn thẻ số liệu 50 form).
 - **Still Unproven (Điều vẫn chưa thể chứng minh sau 3 phiên thử):** TODO
 
 ---
