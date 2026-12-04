@@ -27,7 +27,7 @@
 |---|---|---|---|
 | **Option A** | **User-Led + AI Suggest-on-Demand (Tự trị thấp):** Người dùng tự ghi việc / người / deadline; chỉ khi người dùng bấm *“Tìm câu gốc”* thì AI mới trích câu liên quan để đối chiếu; xem trước rồi tự gửi, có Thu hồi (Undo) & Reset. | Đỗ Minh Hiếu (`2A202603402`) | [Mở Option A](https://hoanglv2k9.github.io/K5-Track1-Day19-3changlinhngulam/prototypes/option-a/) *(mã nguồn: [`prototypes/option-a/`](prototypes/option-a/))* |
 | **Option B** | **Co-creation Draft & Ambiguity Warning (Tự trị vừa):** AI phác thảo sẵn bảng nháp đầu việc kèm trích dẫn câu nói gốc, nhưng khoanh vàng dừng lại ở các mục nói lấp lửng/xung đột giờ để người dùng tự rà soát, điền chốt xong mới ghim lên nhóm chat (có chỉnh sửa tại chỗ, bỏ nháp nhập tay & thu hồi Undo). | Lê Văn Hoàng (`2A202603357`) | [Mở Option B](https://hoanglv2k9.github.io/K5-Track1-Day19-3changlinhngulam/prototypes/option-b/) *(mã nguồn: [`prototypes/option-b/`](prototypes/option-b/))* |
-| **Option C** | TODO | Nguyễn Quang Huy (`2A202603768`) | [Mở Option C](https://hoanglv2k9.github.io/K5-Track1-Day19-3changlinhngulam/prototypes/option-c/) *(mã nguồn: [`prototypes/option-c/`](prototypes/option-c/))* |
+| **Option C** | **Proactive Auto-Dispatch + 1-Click Recovery (Tự trị cao):** Ngay khi kết thúc họp, AI tự động trích xuất, đẩy thẻ việc cá nhân hóa và hẹn lịch nhắc kèm đồng hồ đếm ngược 15 phút tự chốt & cảnh báo mục độ tin cậy thấp; người dùng giám sát và sửa/hoàn tác 1 chạm (*Báo nhầm người / Đổi hạn / Dừng & Hoàn tác toàn bộ Undo / Fallback thủ công*). | Nguyễn Quang Huy (`2A202603768`) | [Mở Option C](https://hoanglv2k9.github.io/K5-Track1-Day19-3changlinhngulam/prototypes/option-c/) *(mã nguồn: [`prototypes/option-c/`](prototypes/option-c/))* |
 
 ---
 
@@ -44,9 +44,9 @@
 - **Kiểm thử thực địa & Hỗ trợ đồng đội:** Khởi tạo cấu trúc repo nhóm, chia task lên GitHub Issues và dựng toàn bộ bộ khung 70% dùng chung ([`prototypes/shared/fixture.js`](prototypes/shared/fixture.js), [`styles.css`](prototypes/shared/styles.css), trang điều hướng [`prototypes/index.html`](prototypes/index.html)) để cả 3 Option dùng chung bối cảnh & dữ liệu mẫu; điều phối phiên thử trọn bộ A/B/C với Tester P2 ([prototype-feedback-2A202603357.md](prototype-feedback-2A202603357.md)).
 
 ### Nguyễn Quang Huy – 2A202603768
-- **Option phụ trách dựng:** TODO
-- **Đóng góp vào Human–AI Decision Table & Thiết kế chung:** TODO
-- **Kiểm thử thực địa & Hỗ trợ đồng đội:** Điều phối phiên thử trọn bộ A/B/C với Tester P3 ([prototype-feedback-2A202603768.md](prototype-feedback-2A202603768.md)); TODO.
+- **Option phụ trách dựng:** **Option C – Proactive Auto-Dispatch + 1-Click Recovery** ([`prototypes/option-c/index.html`](prototypes/option-c/index.html)).
+- **Đóng góp vào Human–AI Decision Table & Thiết kế chung:** Thiết kế cột Option C trong bảng *30% Variables* (mục 2.2), viết đối chiếu *Distance Check (Option A vs Option C)* (mục 2.3), hoàn thiện 4 trụ cột *Expectation, Role & Agency, Evidence & Uncertainty, Control & Recovery* cho Option C (Chặng 3), và soạn *Relevant Context Question* + *Outcome Task* dùng chung (Chặng 5) trong [three-option-design-sheet.md](three-option-design-sheet.md).
+- **Kiểm thử thực địa & Hỗ trợ đồng đội:** Điều phối phiên thử trọn bộ A/B/C theo thứ tự `C → A → B` với Tester P3 ([prototype-feedback-2A202603768.md](prototype-feedback-2A202603768.md)).
 
 ---
 
@@ -77,5 +77,5 @@
 
 - **Lê Văn Hoàng (`2A202603357`):** Dùng Antigravity để tạo khung repo nhóm, dữ liệu cuộc họp mẫu & CSS dùng chung (`prototypes/shared/`), viết mã HTML/CSS/JS cho **Micro-prototype Option B** (`prototypes/option-b/`) và nháp cột thiết kế Option B; tự rà soát lại dữ liệu mẫu sát với sự cố Ngày 17 và giữ trống hoàn toàn dữ liệu kiểm thử thực tế.
 - **Đỗ Minh Hiếu (`2A202603402`):** Dùng Claude Code để soạn nháp các ô Option A, câu Hypothesis Problem và viết mã Micro-prototype Option A (`prototypes/option-a/`); tự điền lại toàn bộ từ draft và rà lại cho khớp dữ liệu mẫu chung; không dùng AI cho phần đóng góp cá nhân và phiếu feedback.
-- **Nguyễn Quang Huy (`2A202603768`):** TODO
+- **Nguyễn Quang Huy (`2A202603768`):** Dùng Antigravity để rà soát yêu cầu Lab Ngày 19 & dữ liệu kế thừa Ngày 17, soạn nháp cột thiết kế Option C + *Distance Check (A vs C)* + câu hỏi Chặng 5 trong `three-option-design-sheet.md`, viết mã HTML/CSS/JS cho **Micro-prototype Option C** (`prototypes/option-c/index.html`) dùng chung `prototypes/shared/`, tự kiểm tra khớp dữ liệu mẫu chung, không dùng AI viết báo cáo cá nhân và phiếu feedback.
 - **Những điểm AI gợi ý chưa sát / sai sót và nhóm đã tự tay chỉnh sửa:** TODO
