@@ -1,6 +1,6 @@
 # K5-Track1-Day19 – 3changlinhngulam
 
-> Bản khung báo cáo nhóm Lab Ngày 19 (*Three Prototypes, One Next Change*). Các mục `TODO` sẽ được nhóm cập nhật theo từng chặng thực hành.
+> Báo cáo nhóm Lab Ngày 19 (*Three Prototypes, One Next Change*) – Nhóm `3changlinhngulam`.
 
 ## 1. Case của nhóm
 
@@ -75,7 +75,7 @@
 
 > Bản đầy đủ xem tại [ai-support-log.md](ai-support-log.md).
 
-- **Lê Văn Hoàng (`2A202603357`):** Dùng Antigravity để tạo khung repo nhóm, dữ liệu cuộc họp mẫu & CSS dùng chung (`prototypes/shared/`), viết mã HTML/CSS/JS cho **Micro-prototype Option B** (`prototypes/option-b/`) và nháp cột thiết kế Option B; tự rà soát lại dữ liệu mẫu sát với sự cố Ngày 17 và giữ trống hoàn toàn dữ liệu kiểm thử thực tế.
+- **Lê Văn Hoàng (`2A202603357`):** Dùng Antigravity để tạo khung repo nhóm, dữ liệu cuộc họp mẫu & CSS dùng chung (`prototypes/shared/`), viết mã HTML/CSS/JS cho **Micro-prototype Option B** (`prototypes/option-b/`), nháp cột thiết kế Option B và sắp xếp lại ghi chú quan sát thực tế phiên test P2 vào biểu mẫu; tự rà soát dữ liệu mẫu sát với sự cố Ngày 17, tự sửa bug logic cảnh báo xung đột giờ ở Option B và giữ toàn bộ quan sát từ phiên thử thực tế.
 - **Đỗ Minh Hiếu (`2A202603402`):** Dùng Claude Code để soạn nháp các ô Option A, câu Hypothesis Problem và viết mã Micro-prototype Option A (`prototypes/option-a/`); tự điền lại toàn bộ từ draft và rà lại cho khớp dữ liệu mẫu chung; không dùng AI cho phần đóng góp cá nhân và phiếu feedback.
 - **Nguyễn Quang Huy (`2A202603768`):** Dùng Antigravity để rà soát yêu cầu Lab Ngày 19 & dữ liệu kế thừa Ngày 17, soạn nháp cột thiết kế Option C + *Distance Check (A vs C)* + câu hỏi Chặng 5 trong `three-option-design-sheet.md`, viết mã HTML/CSS/JS cho **Micro-prototype Option C** (`prototypes/option-c/index.html`) dùng chung `prototypes/shared/`, tự kiểm tra khớp dữ liệu mẫu chung, không dùng AI viết báo cáo cá nhân và phiếu feedback.
-- **Những điểm AI gợi ý chưa sát / sai sót và nhóm đã tự tay chỉnh sửa:** TODO
+- **Những điểm AI gợi ý chưa sát / sai sót và nhóm đã tự tay chỉnh sửa:** Tự rà soát kịch bản dữ liệu mẫu để bám sát đúng 3 sự cố Ngày 17 (không dùng mẫu chung chung); Hoàng tự phát hiện và sửa bug logic ở Option B (trước đó sửa tên việc lại vô tình xóa mất cảnh báo xung đột giờ `15:00 vs 20:00` ở Mục #2); Hiếu rà soát lại toàn bộ Chặng 1 & bảng 2.1 cho khớp `fixture.js` và đối chiếu trích dẫn nguyên văn từ Insight Summary Ngày 17; Huy tự chạy thử đối chiếu luồng A/B/C và giữ toàn bộ phiếu kiểm thử thực địa từ quan sát thật.
